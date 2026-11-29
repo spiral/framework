@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Spiral\Tests\Filters\Model;
 
 use Nyholm\Psr7\ServerRequest;
+use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\TestWith;
 use Psr\Http\Message\ServerRequestInterface;
 use Spiral\Attributes\Factory;
@@ -13,6 +14,7 @@ use Spiral\Filter\InputScope;
 use Spiral\Filters\Config\FiltersConfig;
 use Spiral\Filters\Exception\NestedInputLimitException;
 use Spiral\Filters\Exception\ValidationException;
+use Spiral\Filters\Model\FilterBag;
 use Spiral\Filters\Model\FilterProvider;
 use Spiral\Filters\Model\FilterProviderInterface;
 use Spiral\Filters\Model\Interceptor\Core;
@@ -23,7 +25,12 @@ use Spiral\Http\Request\InputManager;
 use Spiral\Interceptors\Context\CallContextInterface;
 use Spiral\Interceptors\HandlerInterface;
 use Spiral\Tests\Filters\BaseTestCase;
+use Spiral\Tests\Filters\Fixtures\BranchesDefinitionFilter;
+use Spiral\Tests\Filters\Fixtures\ItemsDefinitionFilter;
+use Spiral\Tests\Filters\Fixtures\QueryListFilter;
+use Spiral\Tests\Filters\Fixtures\RejectingListFilter;
 use Spiral\Tests\Filters\Fixtures\TreeFilter;
+use Spiral\Tests\Filters\Fixtures\WrappedBranchListFilter;
 
 final class NestedInputLimitsTest extends BaseTestCase
 {
@@ -68,7 +75,8 @@ final class NestedInputLimitsTest extends BaseTestCase
         $provider = $this->makeProvider(maxNestedFilters: 10, maxNestedKeyLength: false);
         $data = ['branches' => [['leaves' => [['name' => 'x']]]]];
 
-        for ($i = 0; $i < 5; ++$i) {
+        // 2 nested filters per root: 6 roots exceed the limit unless the count restarts with each.
+        for ($i = 0; $i < 6; ++$i) {
             self::assertInstanceOf(TreeFilter::class, $provider->createFilter(TreeFilter::class, $this->input($data)));
         }
     }
@@ -95,12 +103,16 @@ final class NestedInputLimitsTest extends BaseTestCase
     {
         $provider = $this->makeProvider(maxNestedFilters: false, maxNestedKeyLength: 1024);
 
-        $this->expectException(NestedInputLimitException::class);
+        try {
+            // A long key above many elements: each element would carry the key in its input prefix.
+            $provider->createFilter(TreeFilter::class, $this->input([
+                'branches' => [\str_repeat('è', 1000) => ['leaves' => \array_fill(0, 100, 0)]],
+            ]));
+            self::fail('The limit is not applied.');
+        } catch (NestedInputLimitException) {
+        }
 
-        // A long key above many elements: each element would carry the key in its input prefix.
-        $provider->createFilter(TreeFilter::class, $this->input([
-            'branches' => [\str_repeat('è', 100_000) => ['leaves' => \array_fill(0, 100_000, 0)]],
-        ]));
+        self::assertSame(0, $this->builds);
     }
 
     public function testFalseDisablesLimits(): void
@@ -219,6 +231,132 @@ final class NestedInputLimitsTest extends BaseTestCase
         }
     }
 
+    public function testRejectsOversizedArrayOfFilterDefinition(): void
+    {
+        $provider = $this->makeProvider(maxNestedFilters: 10, maxNestedKeyLength: false);
+
+        try {
+            $provider->createFilter(ItemsDefinitionFilter::class, $this->input([
+                'items' => \array_fill(0, 100, ['name' => 'x']),
+            ]));
+            self::fail('The limit is not applied.');
+        } catch (NestedInputLimitException $e) {
+            self::assertSame(['items' => [$e->reason]], $e->errors);
+        }
+
+        self::assertSame(0, $this->builds);
+    }
+
+    public function testRejectsLongKeyInArrayOfFilterDefinition(): void
+    {
+        $provider = $this->makeProvider(maxNestedFilters: false, maxNestedKeyLength: 8);
+
+        try {
+            $provider->createFilter(ItemsDefinitionFilter::class, $this->input([
+                'items' => [\str_repeat('k', 9) => ['name' => 'x']],
+            ]));
+            self::fail('The limit is not applied.');
+        } catch (NestedInputLimitException $e) {
+            self::assertSame(['items' => [$e->reason]], $e->errors);
+        }
+    }
+
+    public function testRethrowsViolationFromElementOfFilterDefinitionWithItsPath(): void
+    {
+        $provider = $this->makeProvider(maxNestedFilters: 10, maxNestedKeyLength: false);
+
+        try {
+            $provider->createFilter(BranchesDefinitionFilter::class, $this->input([
+                'branch' => ['leaves' => []],
+                'branches' => [['leaves' => \array_fill(0, 20, ['name' => 'x'])]],
+            ]));
+            self::fail('The limit is not applied.');
+        } catch (NestedInputLimitException $e) {
+            self::assertSame(['branches' => [0 => ['leaves' => [$e->reason]]]], $e->errors);
+        }
+    }
+
+    public function testRethrowsViolationFromNestedFilterOfFilterDefinitionWithItsPath(): void
+    {
+        $provider = $this->makeProvider(maxNestedFilters: 10, maxNestedKeyLength: false);
+
+        try {
+            $provider->createFilter(BranchesDefinitionFilter::class, $this->input([
+                'branch' => ['leaves' => \array_fill(0, 20, ['name' => 'x'])],
+            ]));
+            self::fail('The limit is not applied.');
+        } catch (NestedInputLimitException $e) {
+            self::assertSame(['branch' => ['leaves' => [$e->reason]]], $e->errors);
+        }
+    }
+
+    public function testLimitsElementsThatOnlyTheIteratedSourceHas(): void
+    {
+        $provider = $this->makeProvider(maxNestedFilters: 10, maxNestedKeyLength: false);
+
+        // The attribute reads the query, the mapping schema iterates the body.
+        try {
+            $provider->createFilter(QueryListFilter::class, $this->input(
+                ['items' => \array_fill(0, 100, ['name' => 'x'])],
+                query: ['items' => [['name' => 'x']]],
+            ));
+            self::fail('The limit is not applied.');
+        } catch (NestedInputLimitException $e) {
+            self::assertSame(['items' => [$e->reason]], $e->errors);
+        }
+
+        // Only the element from the query is built before the rest is rejected.
+        self::assertSame(1, $this->builds);
+    }
+
+    public function testRejectsLongKeyThatOnlyTheIteratedSourceHas(): void
+    {
+        $provider = $this->makeProvider(maxNestedFilters: false, maxNestedKeyLength: 8);
+
+        $this->expectException(NestedInputLimitException::class);
+
+        $provider->createFilter(QueryListFilter::class, $this->input(
+            ['items' => [\str_repeat('k', 9) => ['name' => 'x']]],
+            query: ['items' => [['name' => 'x']]],
+        ));
+    }
+
+    public function testBuildsFailedElementOnce(): void
+    {
+        // Each failed element counts once: a second build of the three would exceed the limit.
+        $provider = $this->makeProvider(maxNestedFilters: 3, maxNestedKeyLength: false, validate: true);
+
+        try {
+            $provider->createFilter(RejectingListFilter::class, $this->input([
+                'items' => \array_fill(0, 3, ['name' => 'x']),
+            ]));
+            self::fail('The elements are not rejected.');
+        } catch (NestedInputLimitException $e) {
+            self::fail('A failed element is built again: ' . $e->getMessage());
+        } catch (ValidationException $e) {
+            self::assertSame([0, 1, 2], \array_keys($e->errors['items']));
+        }
+
+        // The three elements and the root.
+        self::assertSame(4, $this->builds);
+    }
+
+    public function testRethrowsViolationFromNestedFilterWithItsPath(): void
+    {
+        $provider = $this->makeProvider(maxNestedFilters: 10, maxNestedKeyLength: false);
+
+        try {
+            $provider->createFilter(WrappedBranchListFilter::class, $this->input([
+                'items' => [['branch' => ['leaves' => \array_fill(0, 20, ['name' => 'x'])]]],
+            ]));
+            self::fail('The limit is not applied.');
+        } catch (NestedInputLimitException $e) {
+            self::assertSame(['items' => [0 => ['branch' => ['leaves' => [$e->reason]]]]], $e->errors);
+        }
+
+        self::assertSame(0, $this->builds);
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -227,18 +365,26 @@ final class NestedInputLimitsTest extends BaseTestCase
         $this->container->bindSingleton(CasterRegistryInterface::class, new CasterRegistry([]));
     }
 
-    private function makeProvider(int|false $maxNestedFilters, int|false $maxNestedKeyLength): FilterProvider
-    {
+    /**
+     * @param bool $validate Throw the errors of a filter, as the validation interceptor does, so they
+     *        reach the parent filter.
+     */
+    private function makeProvider(
+        int|false $maxNestedFilters,
+        int|false $maxNestedKeyLength,
+        bool $validate = false,
+    ): FilterProvider {
         $this->container->bindSingleton(NestedInputLimits::class, new NestedInputLimits(new FiltersConfig([
             'maxNestedFilters' => $maxNestedFilters,
             'maxNestedKeyLength' => $maxNestedKeyLength,
         ])));
 
-        $core = new class($this->builds) implements HandlerInterface {
+        $core = new class($this->builds, $validate) implements HandlerInterface {
             private readonly Core $core;
 
             public function __construct(
                 private int &$builds,
+                private readonly bool $validate,
             ) {
                 $this->core = new Core();
             }
@@ -246,6 +392,12 @@ final class NestedInputLimitsTest extends BaseTestCase
             public function handle(CallContextInterface $context): mixed
             {
                 ++$this->builds;
+
+                $bag = $context->getArguments()['filterBag'];
+                Assert::assertInstanceOf(FilterBag::class, $bag);
+                if ($this->validate && $bag->errors !== []) {
+                    throw new ValidationException($bag->errors);
+                }
 
                 return $this->core->handle($context);
             }
@@ -257,11 +409,11 @@ final class NestedInputLimitsTest extends BaseTestCase
         return $provider;
     }
 
-    private function input(array $body): InputScope
+    private function input(array $body, array $query = []): InputScope
     {
         $this->container->bind(
             ServerRequestInterface::class,
-            (new ServerRequest('POST', '/'))->withParsedBody($body),
+            (new ServerRequest('POST', '/'))->withParsedBody($body)->withQueryParams($query),
         );
 
         return new InputScope(new InputManager($this->container));
