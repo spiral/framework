@@ -29,7 +29,10 @@ use Spiral\Tests\Filters\Fixtures\BranchesDefinitionFilter;
 use Spiral\Tests\Filters\Fixtures\ItemsDefinitionFilter;
 use Spiral\Tests\Filters\Fixtures\QueryListFilter;
 use Spiral\Tests\Filters\Fixtures\RejectingListFilter;
+use Spiral\Tests\Filters\Fixtures\RejectingWrapperFilter;
 use Spiral\Tests\Filters\Fixtures\TreeFilter;
+use Spiral\Tests\Filters\Fixtures\TwoBranchesFilter;
+use Spiral\Tests\Filters\Fixtures\WrappedBranchFilter;
 use Spiral\Tests\Filters\Fixtures\WrappedBranchListFilter;
 
 final class NestedInputLimitsTest extends BaseTestCase
@@ -354,6 +357,150 @@ final class NestedInputLimitsTest extends BaseTestCase
             self::assertSame(['items' => [0 => ['branch' => ['leaves' => [$e->reason]]]]], $e->errors);
         }
 
+        self::assertSame(0, $this->builds);
+    }
+
+    public function testNextRootFilterPassesAfterFailedNestedFilter(): void
+    {
+        $provider = $this->makeProvider(maxNestedFilters: 3, maxNestedKeyLength: false, validate: true);
+
+        try {
+            $provider->createFilter(RejectingListFilter::class, $this->input([
+                'items' => \array_fill(0, 3, ['name' => 'x']),
+            ]));
+            self::fail('The elements are not rejected.');
+        } catch (ValidationException) {
+        }
+
+        // Within the limit only if the failed builds above have been left: the count restarts at the root.
+        $filter = $provider->createFilter(TreeFilter::class, $this->input([
+            'branches' => [['leaves' => [['name' => 'x'], ['name' => 'y']]]],
+        ]));
+
+        self::assertSame('y', $filter->branches[0]->leaves[1]->name);
+    }
+
+    public function testNextRootFilterPassesAfterViolation(): void
+    {
+        $provider = $this->makeProvider(maxNestedFilters: 3, maxNestedKeyLength: false);
+
+        try {
+            $provider->createFilter(TreeFilter::class, $this->input([
+                'branches' => [['leaves' => [['name' => 'x']]], ['leaves' => [['name' => 'x']]]],
+            ]));
+            self::fail('The limit is not applied.');
+        } catch (NestedInputLimitException) {
+        }
+
+        $filter = $provider->createFilter(TreeFilter::class, $this->input([
+            'branches' => [['leaves' => [['name' => 'x'], ['name' => 'y']]]],
+        ]));
+
+        self::assertSame('y', $filter->branches[0]->leaves[1]->name);
+    }
+
+    public function testBuildsNestedFilterOnce(): void
+    {
+        $provider = $this->makeProvider(maxNestedFilters: false, maxNestedKeyLength: false);
+
+        $provider->createFilter(WrappedBranchFilter::class, $this->input([
+            'branch' => ['leaves' => [['name' => 'a'], ['name' => 'b']]],
+        ]));
+
+        // The root, the branch and 2 leaves.
+        self::assertSame(4, $this->builds);
+    }
+
+    public function testBuildsFailedNestedFilterOnce(): void
+    {
+        $provider = $this->makeProvider(maxNestedFilters: false, maxNestedKeyLength: false, validate: true);
+
+        try {
+            $provider->createFilter(RejectingWrapperFilter::class, $this->input(['leaf' => ['name' => 'x']]));
+            self::fail('The nested filter is not rejected.');
+        } catch (ValidationException $e) {
+            self::assertArrayHasKey('leaf', $e->errors);
+        }
+
+        // The nested filter and the root.
+        self::assertSame(2, $this->builds);
+    }
+
+    public function testRejectsArrayThatExceedsWhatIsLeftOfTheLimit(): void
+    {
+        $provider = $this->makeProvider(maxNestedFilters: 10, maxNestedKeyLength: false);
+
+        try {
+            // 1 + 5 filters for the first branch leave 3 for the 9 leaves of the second one.
+            $provider->createFilter(TreeFilter::class, $this->input([
+                'branches' => [
+                    ['leaves' => \array_fill(0, 5, ['name' => 'x'])],
+                    ['leaves' => \array_fill(0, 9, ['name' => 'x'])],
+                ],
+            ]));
+            self::fail('The limit is not applied.');
+        } catch (NestedInputLimitException $e) {
+            self::assertSame(['branches' => [1 => ['leaves' => [$e->reason]]]], $e->errors);
+        }
+
+        // The first branch and its leaves; none of the leaves of the second one.
+        self::assertSame(6, $this->builds);
+    }
+
+    public function testProviderWithoutLimitsSharesThemWithTheMappers(): void
+    {
+        $this->makeProvider(maxNestedFilters: 10, maxNestedKeyLength: false);
+        $provider = new FilterProvider($this->container, $this->container, new Core());
+        $this->container->bind(FilterProviderInterface::class, $provider);
+
+        try {
+            // The mappers see what is left of the limit only when they count with the provider.
+            $provider->createFilter(TreeFilter::class, $this->input([
+                'branches' => [
+                    ['leaves' => \array_fill(0, 5, ['name' => 'x'])],
+                    ['leaves' => \array_fill(0, 9, ['name' => 'x'])],
+                ],
+            ]));
+            self::fail('The limit is not applied.');
+        } catch (NestedInputLimitException $e) {
+            self::assertSame(['branches' => [1 => ['leaves' => [$e->reason]]]], $e->errors);
+        }
+    }
+
+    public function testStopsAtViolationInNestedArrayElement(): void
+    {
+        $provider = $this->makeProvider(maxNestedFilters: false, maxNestedKeyLength: 8);
+
+        try {
+            $provider->createFilter(TreeFilter::class, $this->input([
+                'branches' => [
+                    ['leaves' => [\str_repeat('k', 9) => ['name' => 'x']]],
+                    ['leaves' => [['name' => 'x']]],
+                ],
+            ]));
+            self::fail('The limit is not applied.');
+        } catch (NestedInputLimitException) {
+        }
+
+        // The valid second branch is not built.
+        self::assertSame(0, $this->builds);
+    }
+
+    public function testStopsAtViolationInNestedFilter(): void
+    {
+        $provider = $this->makeProvider(maxNestedFilters: false, maxNestedKeyLength: 8);
+
+        try {
+            $provider->createFilter(TwoBranchesFilter::class, $this->input([
+                'first' => ['leaves' => [\str_repeat('k', 9) => ['name' => 'x']]],
+                'second' => ['leaves' => [['name' => 'x']]],
+            ]));
+            self::fail('The limit is not applied.');
+        } catch (NestedInputLimitException $e) {
+            self::assertSame(['first' => ['leaves' => [$e->reason]]], $e->errors);
+        }
+
+        // The valid second branch is not built.
         self::assertSame(0, $this->builds);
     }
 
