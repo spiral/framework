@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## [3.19.0](https://github.com/spiral/framework/compare/3.18.1...3.19.0) (2026-11-30)
+
+
+### Features
+
+* **filters:** limit the number of nested filters and the NestedArray key length ([#1337](https://github.com/spiral/framework/issues/1337)) ([41b588c](https://github.com/spiral/framework/commit/41b588c5b8d5a64f67afe99594697135ff538b9b))
+* **http:** add a PSR-18 client decorator that traces outgoing requests ([#1330](https://github.com/spiral/framework/issues/1330)) ([9bf2503](https://github.com/spiral/framework/commit/9bf2503f1ae7ec9cecd4ab350431b4b46635f635))
+* require PHP 8.2 and support PHP 8.6 ([#1321](https://github.com/spiral/framework/issues/1321)) ([4eafb45](https://github.com/spiral/framework/commit/4eafb45fc7eb234b3bba5826007c5973beaf4195))
+* **telemetry:** add CurrentSpan to get the current span without the container ([#1335](https://github.com/spiral/framework/issues/1335)) ([6b80d7e](https://github.com/spiral/framework/commit/6b80d7e2699e73c6c8d58cd5818727d8caa0fc4e)), closes [#1334](https://github.com/spiral/framework/issues/1334)
+
+
+### Bug Fixes
+
+* **filters:** build each nested filter of a NestedArray or NestedFilter once ([41b588c](https://github.com/spiral/framework/commit/41b588c5b8d5a64f67afe99594697135ff538b9b))
+* **http:** resolve the bags of a prefixed InputManager from the bags of its parent ([41b588c](https://github.com/spiral/framework/commit/41b588c5b8d5a64f67afe99594697135ff538b9b))
+* **http:** respond 400 on scalar JSON payload in JsonPayloadMiddleware ([f1fb63c](https://github.com/spiral/framework/commit/f1fb63cbe7c3318e995a3d865cdd37640f7f63b1))
+* **http:** stop copying the request data on every InputBag read ([41b588c](https://github.com/spiral/framework/commit/41b588c5b8d5a64f67afe99594697135ff538b9b))
+* **queue:** make the Job push span a PRODUCER span and propagate it in the job headers ([#1332](https://github.com/spiral/framework/issues/1332)) ([978b1e7](https://github.com/spiral/framework/commit/978b1e75fe3b7f521457e3faee3279fad303f654))
+* **session:** implement session id and timestamp interfaces in handlers ([4eafb45](https://github.com/spiral/framework/commit/4eafb45fc7eb234b3bba5826007c5973beaf4195))
+
 ## [3.18.1](https://github.com/spiral/framework/compare/3.18.0...3.18.1) (2026-11-05)
 
 
