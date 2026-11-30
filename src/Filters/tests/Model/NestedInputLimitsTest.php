@@ -142,7 +142,7 @@ final class NestedInputLimitsTest extends BaseTestCase
         $limits = new NestedInputLimits();
         $limits->enterFilter();
 
-        for ($i = 0; $i < 2000; ++$i) {
+        for ($i = 0; $i < FiltersConfig::DEFAULT_MAX_NESTED_FILTERS; ++$i) {
             $limits->enterFilter();
             $limits->leaveFilter();
         }
@@ -154,10 +154,10 @@ final class NestedInputLimitsTest extends BaseTestCase
     public function testDefaultKeyLengthLimitWithoutConfig(): void
     {
         $limits = new NestedInputLimits();
-        $limits->assertKey('items', \str_repeat('k', 1024));
+        $limits->assertKey('items', \str_repeat('k', FiltersConfig::DEFAULT_MAX_NESTED_KEY_LENGTH));
 
         $this->expectException(NestedInputLimitException::class);
-        $limits->assertKey('items', \str_repeat('k', 1025));
+        $limits->assertKey('items', \str_repeat('k', FiltersConfig::DEFAULT_MAX_NESTED_KEY_LENGTH + 1));
     }
 
     public function testBuildsEachNestedElementOnce(): void

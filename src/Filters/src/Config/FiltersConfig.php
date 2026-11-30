@@ -12,14 +12,13 @@ use Spiral\Interceptors\InterceptorInterface;
 final class FiltersConfig extends InjectableConfig
 {
     public const CONFIG = 'filters';
-    private const LIMITS = [
-        'maxNestedFilters' => 2000,
-        'maxNestedKeyLength' => 1024,
-    ];
+    public const DEFAULT_MAX_NESTED_FILTERS = 2000;
+    public const DEFAULT_MAX_NESTED_KEY_LENGTH = 1024;
 
     protected array $config = [
         'interceptors' => [],
-        ...self::LIMITS,
+        'maxNestedFilters' => self::DEFAULT_MAX_NESTED_FILTERS,
+        'maxNestedKeyLength' => self::DEFAULT_MAX_NESTED_KEY_LENGTH,
     ];
 
     /**
@@ -39,7 +38,7 @@ final class FiltersConfig extends InjectableConfig
      */
     public function getMaxNestedFilters(): ?int
     {
-        return $this->limit('maxNestedFilters');
+        return $this->limit('maxNestedFilters', self::DEFAULT_MAX_NESTED_FILTERS);
     }
 
     /**
@@ -52,7 +51,7 @@ final class FiltersConfig extends InjectableConfig
      */
     public function getMaxNestedKeyLength(): ?int
     {
-        return $this->limit('maxNestedKeyLength');
+        return $this->limit('maxNestedKeyLength', self::DEFAULT_MAX_NESTED_KEY_LENGTH);
     }
 
     /**
@@ -60,16 +59,16 @@ final class FiltersConfig extends InjectableConfig
      * variable does not turn the protection off; a string of digits is accepted, since that is how
      * a set one arrives.
      *
-     * @param key-of<self::LIMITS> $key
+     * @param positive-int $default
      *
      * @return positive-int|null
      *
      * @throws ConfigException When the value is neither false, null nor a positive integer: a
      *         mistyped limit must not turn the protection off.
      */
-    private function limit(string $key): ?int
+    private function limit(string $key, int $default): ?int
     {
-        $value = $this->config[$key] ?? self::LIMITS[$key];
+        $value = $this->config[$key] ?? $default;
         if ($value === false) {
             return null;
         }

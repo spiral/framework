@@ -16,7 +16,7 @@ final class FiltersConfigTest extends TestCase
         yield 'int' => [5000, 5000];
         yield 'string of digits, as env() returns it' => ['5000', 5000];
         yield 'false disables' => [false, null];
-        yield 'null keeps the default' => [null, 2000];
+        yield 'null keeps the default' => [null, FiltersConfig::DEFAULT_MAX_NESTED_FILTERS];
     }
 
     public static function invalidLimitProvider(): iterable
@@ -63,8 +63,8 @@ final class FiltersConfigTest extends TestCase
     {
         $config = new FiltersConfig([]);
 
-        self::assertSame(2000, $config->getMaxNestedFilters());
-        self::assertSame(1024, $config->getMaxNestedKeyLength());
+        self::assertSame(FiltersConfig::DEFAULT_MAX_NESTED_FILTERS, $config->getMaxNestedFilters());
+        self::assertSame(FiltersConfig::DEFAULT_MAX_NESTED_KEY_LENGTH, $config->getMaxNestedKeyLength());
     }
 
     #[DataProvider('invalidLimitProvider')]
