@@ -18,6 +18,8 @@ use Spiral\Cache\Storage\ArrayStorage;
 use Spiral\Cache\Storage\FileStorage;
 use Spiral\Config\ConfiguratorInterface;
 use Spiral\Config\Patch\Append;
+use Spiral\Config\Patch\Group;
+use Spiral\Config\Patch\Prepend;
 use Spiral\Core\BinderInterface;
 use Spiral\Core\FactoryInterface;
 
@@ -87,6 +89,14 @@ final class CacheBootloader extends Bootloader
                     'file' => FileStorage::class,
                 ],
             ],
+        );
+
+        $this->config->modify(
+            CacheConfig::CONFIG,
+            new Group(
+                new Prepend('typeAliases', 'file', FileStorage::class),
+                new Prepend('typeAliases', 'array', ArrayStorage::class),
+            ),
         );
     }
 }
