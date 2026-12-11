@@ -1,11 +1,14 @@
 Security Policy
 ===============
 
-If you found something which shouldn't be there or a bug which opens a security 
-hole, please let me know immediately by email `wolfy-j[at]spiralscout.com`.
+If you found something which shouldn't be there or a bug which opens a security
+hole, please report it privately via GitHub Private Vulnerability Reporting:
+open the **Security** tab of this repository and click **Report a vulnerability**
+(https://github.com/spiral/framework/security/advisories/new).
 
-DO NOT PUBLISH SECURITY REPORTS PUBLICLY.
+The report is visible only to the maintainers until an advisory is published.
 
-The full [Security Policy][1] is described in the official documentation.
+If you cannot use GitHub, email `wolfy-j[at]spiralscout.com` instead.
 
-  [1]: https://spiral.dev/docs/about-contributing#critical-security-issues
+DO NOT PUBLISH SECURITY REPORTS PUBLICLY: not in GitHub issues or pull requests,
+and not in Discord or other chats.
