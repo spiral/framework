@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\RequiresFunction;
 use PHPUnit\Framework\TestCase;
 use Spiral\Tests\Scaffolder\App\TestApp;
 
-#[RequiresFunction('\Spiral\Framework\Kernel::init')]
+#[RequiresFunction(\Spiral\Framework\Kernel::class . '::init')]
 abstract class BaseTestCase extends TestCase
 {
     /** @var TestApp */

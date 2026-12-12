@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Spiral\Tests\Telemetry\Stub;
 
 use Spiral\Core\Container;
+use Spiral\Core\InvokerInterface;
 use Spiral\Telemetry\AbstractTracer;
 use Spiral\Telemetry\Span;
 use Spiral\Telemetry\TraceKind;
-use Spiral\Core\InvokerInterface;
 
 /**
  * Keeps the name of the running trace per fiber, with no fallback to the parent fiber, as the

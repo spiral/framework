@@ -8,7 +8,6 @@ use Psr\Container\ContainerInterface;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Spiral\Console\Command as SpiralCommand;
 use Spiral\Core\CoreInterceptorInterface;
-use Spiral\Events\EventDispatcherAwareInterface;
 use Spiral\Interceptors\InterceptorInterface;
 use Symfony\Component\Console\Command\Command as SymfonyCommand;
 use Symfony\Component\Console\Command\LazyCommand;

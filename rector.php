@@ -5,15 +5,12 @@ declare(strict_types=1);
 use Rector\CodingStyle\Rector\ClassMethod\MakeInheritedMethodVisibilitySameAsParentRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector;
-use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodParameterRector;
-use Rector\DeadCode\Rector\Property\RemoveUnusedPrivatePropertyRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPromotedPropertyRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPublicMethodParameterRector;
-use Rector\DeadCode\Rector\If_\RemoveAlwaysTrueIfConditionRector;
+use Rector\DeadCode\Rector\Property\RemoveUnusedPrivatePropertyRector;
 use Rector\Php70\Rector\StmtsAwareInterface\IfIssetToCoalescingRector;
 use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
-use Rector\Php80\Rector\Ternary\TernaryToNullsafeCoalesceRector;
 use Rector\Php81\Rector\Array_\ArrayToFirstClassCallableRector;
 use Rector\Php81\Rector\Property\ReadOnlyPropertyRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitSelfCallRector;
@@ -45,20 +42,6 @@ return RectorConfig::configure()
             // Tally calls the #[Before] methods of a benchmark through reflection.
             __DIR__ . '/tests/Bench',
         ],
-        RemoveAlwaysTrueIfConditionRector::class => [
-            // Keep the is_string() guard: getBindings() reads user config, so a
-            // malformed (non-string) binding must be skipped, not crash class_exists().
-            __DIR__ . '/src/Prototype/src/Bootloader/PrototypeBootloader.php',
-        ],
-        TernaryToNullsafeCoalesceRector::class => [
-            // A null returned by the core must not fall through to the handler,
-            // which is always null when the core is set.
-            __DIR__ . '/src/Hmvc/src/InterceptorPipeline.php',
-        ],
-        RemoveUnusedPrivateMethodParameterRector::class => [
-            __DIR__ . '/src/Core/tests/InjectableTest.php',
-        ],
-
         // to be enabled later for bc break 4.x
         RemoveUnusedPublicMethodParameterRector::class,
         RemoveEmptyClassMethodRector::class,
@@ -103,7 +86,7 @@ return RectorConfig::configure()
 
         TypedPropertyFromAssignsRector::class => [
             // casted value
-            __DIR__ . '/src/Models/tests/NameValue.php'
+            __DIR__ . '/src/Models/tests/NameValue.php',
         ],
 
         // to be enabled later for easier to review

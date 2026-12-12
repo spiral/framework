@@ -6,10 +6,10 @@ namespace Spiral\Tests\Telemetry\Stub;
 
 use Spiral\Core\Container;
 use Spiral\Telemetry\AbstractTracer;
+use Spiral\Telemetry\CurrentSpanProviderInterface;
 use Spiral\Telemetry\Span;
 use Spiral\Telemetry\SpanInterface;
 use Spiral\Telemetry\TraceKind;
-use Spiral\Telemetry\CurrentSpanProviderInterface;
 
 /**
  * @internal
