@@ -21,6 +21,7 @@ final class SecurityTest extends TestCase
         yield 'leading slash (absolute)' => ['/etc/passwd'];
         yield 'null byte' => ["ok\0../evil"];
         yield 'newline' => ["ok\n../evil"];
+        yield 'trailing newline' => ["abc123\n"];
     }
 
     /**
