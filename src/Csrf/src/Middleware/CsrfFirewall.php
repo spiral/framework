@@ -40,7 +40,7 @@ final class CsrfFirewall implements MiddlewareInterface
     {
         $token = $request->getAttribute(CsrfMiddleware::ATTRIBUTE);
 
-        if (empty($token)) {
+        if (!\is_string($token) || $token === '') {
             throw new \LogicException('Unable to apply CSRF firewall, attribute is missing');
         }
 

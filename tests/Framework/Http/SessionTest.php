@@ -98,6 +98,19 @@ final class SessionTest extends HttpTestCase
             ->assertBodySame('1');
     }
 
+    public function testArraySidCookieStartsNewSession(): void
+    {
+        $this->setHttpHandler(fn(): int => ++$this->session()->getSection('cli')->value);
+
+        // "Cookie: sid[]=x" is parsed by PHP into an array.
+        $this
+            ->fakeHttp()
+            ->get(uri: '/', cookies: ['sid' => ['x']])
+            ->assertOk()
+            ->assertBodySame('1')
+            ->assertCookieExists('sid');
+    }
+
     public function testInvalidSessionContextException(): void
     {
         $this->getContainer()->bind(HttpConfig::class, new HttpConfig([
