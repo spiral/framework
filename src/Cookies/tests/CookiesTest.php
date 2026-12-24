@@ -112,6 +112,44 @@ final class CookiesTest extends TestCase
         self::assertSame('', (string) $response->getBody());
     }
 
+    public function testDecryptNumericName(): void
+    {
+        $core = $this->httpCore([CookiesMiddleware::class]);
+        $core->setHandler(static fn(ServerRequestInterface $r) => $r->getCookieParams()[123]);
+
+        $value = $this->container->get(EncrypterInterface::class)->encrypt('cookie-value');
+
+        $response = $this->get($core, '/', [], [], ['123' => $value]);
+        self::assertSame(200, $response->getStatusCode());
+        self::assertSame('cookie-value', (string) $response->getBody());
+    }
+
+    public function testNumericNameBroken(): void
+    {
+        $core = $this->httpCore([CookiesMiddleware::class]);
+        $core->setHandler(static fn(ServerRequestInterface $r): string => \json_encode($r->getCookieParams()));
+
+        $response = $this->get($core, '/', [], [], ['1' => 'x', 'name' => 'y']);
+        self::assertSame(200, $response->getStatusCode());
+        self::assertSame('{"1":null,"name":null}', (string) $response->getBody());
+    }
+
+    public function testGetUnprotectedNumericName(): void
+    {
+        $this->container->bind(CookiesConfig::class, new CookiesConfig([
+            'domain'   => '.%s',
+            'method'   => CookiesConfig::COOKIE_UNPROTECTED,
+            'excluded' => ['PHPSESSID', 'csrf-token'],
+        ]));
+
+        $core = $this->httpCore([CookiesMiddleware::class]);
+        $core->setHandler(static fn(ServerRequestInterface $r) => $r->getCookieParams()[42]);
+
+        $response = $this->get($core, '/', [], [], ['42' => 'cookie-value']);
+        self::assertSame(200, $response->getStatusCode());
+        self::assertSame('cookie-value', (string) $response->getBody());
+    }
+
     public function testDelete(): void
     {
         $core = $this->httpCore([CookiesMiddleware::class]);

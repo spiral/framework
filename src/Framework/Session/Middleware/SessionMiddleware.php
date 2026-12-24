@@ -82,12 +82,14 @@ final class SessionMiddleware implements MiddlewareInterface
      */
     protected function fetchID(Request $request): ?string
     {
-        $cookies = $request->getCookieParams();
-        if (empty($cookies[$this->config->getCookie()])) {
+        $id = $request->getCookieParams()[$this->config->getCookie()] ?? null;
+
+        // A cookie sent as "name[]=value" arrives as an array: treat it as no session id.
+        if (empty($id) || !\is_string($id)) {
             return null;
         }
 
-        return $cookies[$this->config->getCookie()];
+        return $id;
     }
 
     protected function withCookie(Request $request, Response $response, ?string $id = null): Response
