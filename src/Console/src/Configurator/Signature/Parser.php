@@ -57,7 +57,8 @@ final class Parser
         $options = [];
 
         foreach ($tokens as $token) {
-            if (\preg_match('/-{2,}(.*)/', (string) $token, $matches)) {
+            // Only the part before ":" tells the kind of parameter, "--" in a description does not.
+            if (\preg_match('/^[^:]*?-{2,}(.*)/', (string) $token, $matches)) {
                 $options[] = $this->parseOption($matches[1]);
             } else {
                 $arguments[] = $this->parseArgument($token);
