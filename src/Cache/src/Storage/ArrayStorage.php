@@ -21,21 +21,11 @@ class ArrayStorage implements CacheInterface
 
     public function get(string $key, mixed $default = null): mixed
     {
-        if (!isset($this->storage[$key])) {
+        if (!$this->has($key)) {
             return $default;
         }
 
-        $item = $this->storage[$key];
-
-        $expiresAt = $item['timestamp'] ?? 0;
-
-        if ($expiresAt !== 0 && \time() >= $expiresAt) {
-            $this->delete($key);
-
-            return $default;
-        }
-
-        return $item['value'];
+        return $this->storage[$key]['value'];
     }
 
     public function set(string $key, mixed $value, null|int|\DateInterval|\DateTimeInterface $ttl = null): bool
@@ -50,7 +40,7 @@ class ArrayStorage implements CacheInterface
 
     public function delete(string $key): bool
     {
-        if ($this->has($key)) {
+        if (\array_key_exists($key, $this->storage)) {
             unset($this->storage[$key]);
 
             return true;
@@ -101,6 +91,18 @@ class ArrayStorage implements CacheInterface
 
     public function has(string $key): bool
     {
-        return \array_key_exists($key, $this->storage);
+        if (!\array_key_exists($key, $this->storage)) {
+            return false;
+        }
+
+        $expiresAt = $this->storage[$key]['timestamp'] ?? 0;
+
+        if ($expiresAt !== 0 && \time() >= $expiresAt) {
+            unset($this->storage[$key]);
+
+            return false;
+        }
+
+        return true;
     }
 }

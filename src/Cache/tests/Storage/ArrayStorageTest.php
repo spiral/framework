@@ -37,6 +37,21 @@ final class ArrayStorageTest extends TestCase
         self::assertNull($this->storage->get('foo'));
     }
 
+    public function testHasWithExpiredCache(): void
+    {
+        $this->storage->set('foo', 'bar', -10);
+
+        self::assertFalse($this->storage->has('foo'));
+    }
+
+    public function testDeleteExpiredCache(): void
+    {
+        $this->storage->set('foo', 'bar', -10);
+
+        self::assertTrue($this->storage->delete('foo'));
+        self::assertFalse($this->storage->delete('foo'));
+    }
+
     public function testReplaceExistsValue(): void
     {
         $this->storage->set('foo', 'bar');
