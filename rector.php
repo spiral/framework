@@ -7,7 +7,6 @@ use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ClassMethod\RemoveEmptyClassMethodRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPromotedPropertyRector;
-use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPublicMethodParameterRector;
 use Rector\DeadCode\Rector\Property\RemoveUnusedPrivatePropertyRector;
 use Rector\Php70\Rector\StmtsAwareInterface\IfIssetToCoalescingRector;
 use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
@@ -43,7 +42,6 @@ return RectorConfig::configure()
             __DIR__ . '/tests/Bench',
         ],
         // to be enabled later for bc break 4.x
-        RemoveUnusedPublicMethodParameterRector::class,
         RemoveEmptyClassMethodRector::class,
         RemoveUnusedPromotedPropertyRector::class,
 
@@ -95,6 +93,11 @@ return RectorConfig::configure()
         \Rector\DeadCode\Rector\ClassMethod\RemoveUnusedConstructorParamRector::class,
         \Rector\DeadCode\Rector\Property\RemoveDefaultValueFromAssignedPropertyRector::class,
         \Rector\DeadCode\Rector\StmtsAwareInterface\RemoveDeadInstanceOfAssertRector::class,
+
+        // new changes on latest rector 2.9.8, to be enabled later to easier to review
+        \Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class,
+        \Rector\Php70\Rector\Variable\WrapVariableVariableNameInCurlyBracesRector::class,
+        \Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector::class,
     ])
     // Stays on 8.1 until the code is migrated to 8.2 features; otherwise the version is taken from composer.json.
     ->withPhpVersion(PhpVersion::PHP_81)
