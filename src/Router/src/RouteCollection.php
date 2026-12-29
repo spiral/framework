@@ -33,11 +33,9 @@ class RouteCollection implements \IteratorAggregate, \Countable
     }
 
     /**
-     * @param non-empty-string $name
-     *
-     * @return void
-     *
      * TODO add return type
+     *
+     * @param non-empty-string $name
      */
     public function add(string $name, RouteConfigurator $route): void
     {
@@ -77,11 +75,9 @@ class RouteCollection implements \IteratorAggregate, \Countable
     /**
      * Removes a route or an array of routes by name from the collection.
      *
-     * @param non-empty-string|non-empty-string[] $name The route name or an array of route names
-     *
-     * @return void
-     *
      * TODO add return type
+     *
+     * @param non-empty-string|non-empty-string[] $name The route name or an array of route names
      */
     public function remove(string|array $name): void
     {
@@ -91,8 +87,6 @@ class RouteCollection implements \IteratorAggregate, \Countable
     }
 
     /**
-     * @return void
-     *
      * TODO add return type
      */
     public function addCollection(self $collection): void
@@ -105,11 +99,9 @@ class RouteCollection implements \IteratorAggregate, \Countable
     /**
      * Adds a specific group to a route.
      *
-     * @param non-empty-string $group
-     *
-     * @return void
-     *
      * TODO add return type
+     *
+     * @param non-empty-string $group
      */
     public function group(string $group): void
     {
