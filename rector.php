@@ -97,7 +97,6 @@ return RectorConfig::configure()
         // new changes on latest rector 2.9.8, to be enabled later to easier to review
         \Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class,
         \Rector\Php70\Rector\Variable\WrapVariableVariableNameInCurlyBracesRector::class,
-        \Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector::class,
     ])
     // Stays on 8.1 until the code is migrated to 8.2 features; otherwise the version is taken from composer.json.
     ->withPhpVersion(PhpVersion::PHP_81)
