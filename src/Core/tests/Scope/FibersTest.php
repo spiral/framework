@@ -160,7 +160,7 @@ final class FibersTest extends BaseTestCase
                         self::assertInstanceOf(\DateTimeImmutable::class, $c3->get('bar'));
                         self::assertInstanceOf(\stdClass::class, $resource);
                         foreach (self::TEST_DATA as $key => $value) {
-                            $resource->$key = $value;
+                            $resource->{$key} = $value;
                             $load === null or $load();
                             \Fiber::suspend($value);
                             self::assertSame($c3, ContainerScope::getContainer());

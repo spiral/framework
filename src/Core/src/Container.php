@@ -348,7 +348,7 @@ final class Container implements
         // Create container services
         foreach ($container->config as $property => $class) {
             if (\property_exists($container, $property)) {
-                $container->$property = $constructor->get($property, $class);
+                $container->{$property} = $constructor->get($property, $class);
             }
         }
     }

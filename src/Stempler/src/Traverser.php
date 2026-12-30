@@ -150,7 +150,7 @@ final class Traverser
     {
         $ctx = clone $context;
         foreach ($node as $name => $_) {
-            $_child = &$node->$name;
+            $_child = &$node->{$name};
             if (\is_array($_child)) {
                 $_child = $this->traverse($_child, $ctx);
                 if ($this->stopTraversal) {

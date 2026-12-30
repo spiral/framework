@@ -35,7 +35,7 @@ final class Registry
      */
     public function get(string $name, string $interface): object
     {
-        $className = $this->config->$name;
+        $className = $this->config->{$name};
         $result = $this->objects[$name] ?? new $className($this);
         \assert($result instanceof $interface);
         return $result;

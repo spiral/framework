@@ -71,11 +71,6 @@ return RectorConfig::configure()
             __DIR__ . '/src/Core/tests/InvokerTest.php',
         ],
 
-        AddArrowFunctionReturnTypeRector::class => [
-            // untyped factory closure is the subject of the test
-            __DIR__ . '/src/Core/tests/InvokerTest.php',
-        ],
-
         PreferPHPUnitThisCallRector::class,
 
         MakeInheritedMethodVisibilitySameAsParentRector::class => [
@@ -96,7 +91,6 @@ return RectorConfig::configure()
 
         // new changes on latest rector 2.9.8, to be enabled later to easier to review
         \Rector\Php55\Rector\String_\StringClassNameToClassConstantRector::class,
-        \Rector\Php70\Rector\Variable\WrapVariableVariableNameInCurlyBracesRector::class,
     ])
     // Stays on 8.1 until the code is migrated to 8.2 features; otherwise the version is taken from composer.json.
     ->withPhpVersion(PhpVersion::PHP_81)

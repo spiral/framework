@@ -35,7 +35,7 @@ final class Accessor
 
     public function __get(string $name): object
     {
-        return (static fn(PublicContainer $c): object => $c->$name)
+        return (static fn(PublicContainer $c): object => $c->{$name})
             ->bindTo(null, $this->publicContainer)($this->publicContainer);
     }
 }
