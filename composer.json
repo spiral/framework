@@ -311,6 +311,7 @@
             "spiral/composer-publish-plugin": true
         },
         "audit": {
+            "abandoned": "report",
             "ignore": {
                 "GHSA-vvj3-c3rp-c85p": "PHPUnit is a dev dependency and does not affect production code."
             }
