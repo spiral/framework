@@ -1,8 +1,21 @@
-/.*                    export-ignore
-/tests                 export-ignore
-/vendor-bin            export-ignore
-codecov.yml            export-ignore
-infection.json         export-ignore
-phpunit.xml            export-ignore
-rector.php             export-ignore
-structarmed.php        export-ignore
+# Normalize line endings; PHP-aware hunk headers in diffs
+* text=auto
+*.php diff=php
+
+# Dependency lists: both sides of a conflict are usually additions
+/composer.json merge=union
+/src/*/composer.json merge=union
+/src/Bridge/*/composer.json merge=union
+
+# Dist archive whitelist; each package's own .gitattributes drops its tests and tooling
+* export-ignore
+/composer.json -export-ignore
+/LICENSE -export-ignore
+/README.md -export-ignore
+/CHANGELOG.md -export-ignore
+/src -export-ignore
+/src/** -export-ignore
+/src/*/.github export-ignore
+/src/*/.github/** export-ignore
+/src/**/psalm.xml export-ignore
+/src/**/phpunit.xml export-ignore

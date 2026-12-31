@@ -10,6 +10,7 @@ use Spiral\Views\Engine\Native\NativeEngine;
 use Spiral\Views\Exception\EngineException;
 use Spiral\Views\Exception\RenderException;
 use Spiral\Views\ViewContext;
+use Spiral\Views\ViewInterface;
 use Spiral\Views\ViewLoader;
 
 final class NativeTest extends TestCase
@@ -75,7 +76,7 @@ final class NativeTest extends TestCase
 
         $view = $engine->get('other:var', $ctx = new ViewContext());
 
-        $view->render([]);
+        self::renderThrowingOnWarnings($view);
     }
 
     public function testRenderBufferWithValue(): void
@@ -112,6 +113,21 @@ final class NativeTest extends TestCase
 
         $view = $engine->get('other:buf', $ctx = new ViewContext());
 
-        $view->render([]);
+        self::renderThrowingOnWarnings($view);
+    }
+
+    /**
+     * The fixture fails on an undefined variable only under a handler that throws on warnings:
+     * install one here instead of relying on a test that ran earlier.
+     */
+    private static function renderThrowingOnWarnings(ViewInterface $view): void
+    {
+        \set_error_handler(static fn(int $code, string $message, string $file, int $line): never
+            => throw new \ErrorException($message, 0, $code, $file, $line));
+        try {
+            $view->render([]);
+        } finally {
+            \restore_error_handler();
+        }
     }
 }

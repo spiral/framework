@@ -1,14 +1,22 @@
 {
-  "timeout": 10,
-  "source": {
-    "directories": [
-      "src"
-    ]
-  },
-  "logs": {
-    "text": "infection.log"
-  },
-  "mutators": {
-    "@default": true
-  }
+    "$schema": "vendor-bin/infection/vendor/infection/infection/resources/schema.json",
+    "source": {
+        "directories": ["src"],
+        "excludes": [
+            "tests",
+            "SendIt/views"
+        ]
+    },
+    "tmpDir": "runtime",
+    "timeout": 10,
+    "logs": {
+        "text": "runtime/infection.log",
+        "github": true,
+        "stryker": {
+            "report": "3.x"
+        }
+    },
+    "mutators": {
+        "@default": true
+    }
 }

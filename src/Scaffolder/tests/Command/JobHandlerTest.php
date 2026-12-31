@@ -58,17 +58,17 @@ final class JobHandlerTest extends AbstractCommandTestCase
 
     public function testShowInstructionAfterInstallation(): void
     {
-        $this->className = $class = '\\Spiral\\Tests\\Scaffolder\\App\\Job\\SampleJob';
+        $this->className = $class = '\\Spiral\\Tests\\Scaffolder\\App\\Job\\InstructionJob';
 
         $result = $this->console()->run('create:jobHandler', [
-            'name'      => 'sample',
-            '--comment' => 'Sample Job Handler',
+            'name'      => 'instruction',
+            '--comment' => 'Instruction Job Handler',
         ]);
 
         $output = $result->getOutput()->fetch();
 
         self::assertStringEqualsStringIgnoringLineEndings(<<<OUTPUT
-            Declaration of 'SampleJob' has been successfully written into 'Job/SampleJob.php'.
+            Declaration of 'InstructionJob' has been successfully written into 'Job/InstructionJob.php'.
 
             Next steps:
             1. Read more about Job handlers in the documentation: https://spiral.dev/docs/queue-jobs
