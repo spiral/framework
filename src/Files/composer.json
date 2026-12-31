@@ -2,35 +2,43 @@
     "name": "spiral/files",
     "type": "library",
     "description": "File Toolkit: atomic file manager",
-    "keywords": ["spiral", "files", "filesystem"],
+    "keywords": [
+        "spiral",
+        "spiral-framework",
+        "files",
+        "filesystem",
+        "file-manager"
+    ],
+    "homepage": "https://spiral.dev",
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Anton Titov",
+            "homepage": "https://github.com/wolfy-j"
+        },
+        {
+            "name": "Pavel Butchnev",
+            "homepage": "https://github.com/butschster"
+        },
+        {
+            "name": "Aleksei Gagarin",
+            "homepage": "https://github.com/roxblnfk"
+        },
+        {
+            "name": "Maksim Smakouz",
+            "homepage": "https://github.com/msmakouz"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/spiral/framework/issues",
+        "source": "https://github.com/spiral/files",
+        "docs": "https://spiral.dev/docs/basics-files",
+        "chat": "https://discord.gg/spiralphp"
+    },
     "funding": [
         {
             "type": "github",
             "url": "https://github.com/sponsors/spiral"
-        }
-    ],
-    "homepage": "https://spiral.dev",
-    "support": {
-        "issues": "https://github.com/spiral/framework/issues",
-        "source": "https://github.com/spiral/files"
-    },
-    "authors": [
-        {
-            "name": "Anton Titov (wolfy-j)",
-            "email": "wolfy-j@spiralscout.com"
-        },
-        {
-            "name": "Pavel Butchnev (butschster)",
-            "homepage": "https://github.com/butschster"
-        },
-        {
-            "name": "Aleksei Gagarin (roxblnfk)",
-            "homepage": "https://github.com/roxblnfk"
-        },
-        {
-            "name": "Maksim Smakouz (msmakouz)",
-            "email": "maksim.smakouz@spiralscout.com"
         }
     ],
     "require": {
