@@ -103,7 +103,7 @@ final class Actor
             if (\array_key_exists($alias, $singletons)) {
                 $singleton = $singletons[$alias];
                 $injector = $injectors[$alias] ?? null;
-                return \is_object($singleton::class) ? $singleton::class : null;
+                return \is_object($singleton) ? $singleton::class : null;
             }
 
             if ($binding !== null) {
