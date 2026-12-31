@@ -67,9 +67,6 @@
     <TooManyArguments>
       <code><![CDATA[make]]></code>
     </TooManyArguments>
-    <TypeDoesNotContainType>
-      <code><![CDATA[\is_object($singleton::class)]]></code>
-    </TypeDoesNotContainType>
     <UnnecessaryVarAnnotation>
       <code><![CDATA[Attribute\Scope]]></code>
     </UnnecessaryVarAnnotation>
