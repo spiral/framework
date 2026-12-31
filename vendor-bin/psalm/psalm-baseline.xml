@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<files psalm-version="7.60.0@57fc321ab4ec379d9d70e04b6c1f090b0d508a09">
+  <file src="src/Boot/src/BootloadManager/Initializer.php">
+    <UnnecessaryVarAnnotation>
+      <code><![CDATA[InitMethod|BootMethod]]></code>
+    </UnnecessaryVarAnnotation>
+  </file>
+  <file src="src/Broadcasting/src/BroadcastManager.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$config['driver']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Cache/src/CacheManager.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$config['type']]]></code>
+      <code><![CDATA[$storage['storage']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Cache/src/Config/CacheConfig.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->config['aliases']]]></code>
+      <code><![CDATA[$this->config['default']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Console/src/Command.php">
+    <InvalidArgument>
+      <code><![CDATA[new Scope(
+                        name: 'console.command',
+                        bindings: [
+                            InputInterface::class => $input,
+                            OutputInterface::class => $output,
+                        ],
+                        autowire: false,
+                    )]]></code>
+    </InvalidArgument>
+  </file>
+  <file src="src/Console/src/CommandCore.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$parameters['command']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Console/src/Interceptor/AttributeInterceptor.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$parameters['command']]]></code>
+      <code><![CDATA[$parameters['input']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Cookies/src/Config/CookiesConfig.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->config['domain']]]></code>
+      <code><![CDATA[$this->config['excluded']]]></code>
+      <code><![CDATA[$this->config['method']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Core/src/Container/Autowire.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$anArray['alias']]]></code>
+      <code><![CDATA[$anArray['parameters']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Core/src/InjectableConfig.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$anArray['config']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Core/src/Internal/Actor.php">
+    <TooManyArguments>
+      <code><![CDATA[make]]></code>
+    </TooManyArguments>
+    <TypeDoesNotContainType>
+      <code><![CDATA[\is_object($singleton::class)]]></code>
+    </TypeDoesNotContainType>
+    <UnnecessaryVarAnnotation>
+      <code><![CDATA[Attribute\Scope]]></code>
+    </UnnecessaryVarAnnotation>
+  </file>
+  <file src="src/Csrf/src/Config/CsrfConfig.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->config['cookie']]]></code>
+      <code><![CDATA[$this->config['length']]]></code>
+      <code><![CDATA[$this->config['lifetime']]]></code>
+      <code><![CDATA[$this->config['sameSite']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Distribution/src/Manager.php">
+    <InvalidReturnStatement>
+      <code><![CDATA[$self]]></code>
+    </InvalidReturnStatement>
+  </file>
+  <file src="src/Distribution/src/Resolver/ExpirationAwareResolver.php">
+    <InvalidReturnStatement>
+      <code><![CDATA[$self]]></code>
+    </InvalidReturnStatement>
+  </file>
+  <file src="src/Events/src/Interceptor/Core.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$context->getArguments()['event']]]></code>
+      <code><![CDATA[$parameters['event']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Exceptions/src/Renderer/PlainRenderer.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$trace['line']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Exceptions/src/Style/ConsoleStyle.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->templates[$target ? 'active' : 'line']]]></code>
+      <code><![CDATA[$this->templates['token']]]></code>
+      <code><![CDATA[$this->templates['token']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Filters/src/Model/Interceptor/Core.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$args['filterBag']]]></code>
+      <code><![CDATA[$parameters['filterBag']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Filters/src/Model/Interceptor/PopulateDataFromEntityInterceptor.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$parameters['filterBag']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Filters/src/Model/Interceptor/ValidateFilterInterceptor.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$parameters['filterBag']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Filters/src/Model/Schema/InputMapper.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$schema[Builder::SCHEMA_ITERATE_ORIGIN]]]></code>
+      <code><![CDATA[$schema[Builder::SCHEMA_ITERATE_SOURCE]]]></code>
+      <code><![CDATA[$schema[Builder::SCHEMA_ORIGIN]]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Framework/Auth/Config/AuthConfig.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->config['defaultStorage']]]></code>
+      <code><![CDATA[$this->config['defaultTransport']]]></code>
+      <code><![CDATA[$this->config['transports']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Framework/Auth/Session/Token.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$data['expiresAt']]]></code>
+      <code><![CDATA[$data['id']]]></code>
+      <code><![CDATA[$data['payload']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Framework/Bootloader/Http/JsonPayloadConfig.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->config['contentTypes']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Framework/Bootloader/Http/RouterBootloader.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->config->getConfig(HttpConfig::CONFIG)['basePath']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Framework/Bootloader/Http/SessionBootloader.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$session['cookie']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Http/src/Config/HttpConfig.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->config['basePath']]]></code>
+      <code><![CDATA[$this->config['chunkSize']]]></code>
+      <code><![CDATA[$this->config['headers']]]></code>
+      <code><![CDATA[$this->config['middleware']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Models/src/Reflection/ReflectionEntity.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->getMutators()[self::MUTATOR_ACCESSOR]]]></code>
+      <code><![CDATA[$this->getMutators()[self::MUTATOR_GETTER]]]></code>
+      <code><![CDATA[$this->getMutators()[self::MUTATOR_SETTER]]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Prototype/src/NodeVisitors/LocateProperties.php">
+    <InvalidPropertyAssignmentValue>
+      <code><![CDATA[$this->properties]]></code>
+    </InvalidPropertyAssignmentValue>
+  </file>
+  <file src="src/Queue/src/Config/QueueConfig.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->config['aliases']]]></code>
+      <code><![CDATA[$this->config['default']]]></code>
+      <code><![CDATA[$this->config['driverAliases']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Queue/src/Interceptor/Consume/Core.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$parameters['driver']]]></code>
+      <code><![CDATA[$parameters['driver']]]></code>
+      <code><![CDATA[$parameters['id']]]></code>
+      <code><![CDATA[$parameters['id']]]></code>
+      <code><![CDATA[$parameters['payload']]]></code>
+      <code><![CDATA[$parameters['payload']]]></code>
+      <code><![CDATA[$parameters['queue']]]></code>
+      <code><![CDATA[$parameters['queue']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Queue/src/Interceptor/Consume/ErrorHandlerInterceptor.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$args['driver']]]></code>
+      <code><![CDATA[$args['payload']]]></code>
+      <code><![CDATA[$args['queue']]]></code>
+      <code><![CDATA[$parameters['driver']]]></code>
+      <code><![CDATA[$parameters['payload']]]></code>
+      <code><![CDATA[$parameters['queue']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Queue/src/Interceptor/Push/Core.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$parameters['payload']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Queue/src/QueueManager.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$config['driver']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Queue/src/RetryPolicy.php">
+    <InvalidOperand>
+      <code><![CDATA[$this->delay * $this->multiplier ** $attempts]]></code>
+    </InvalidOperand>
+  </file>
+  <file src="src/Router/src/UriHandler.php">
+    <ImpureMethodCall>
+      <code><![CDATA[$this->compile()]]></code>
+      <code><![CDATA[$this->fetchTarget($uri)]]></code>
+      <code><![CDATA[$this->isCompiled()]]></code>
+    </ImpureMethodCall>
+  </file>
+  <file src="src/Scaffolder/src/Config/ScaffolderConfig.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->config['declarations']]]></code>
+      <code><![CDATA[$this->config['directory']]]></code>
+      <code><![CDATA[$this->config['directory']]]></code>
+      <code><![CDATA[$this->config['header']]]></code>
+      <code><![CDATA[$this->config['namespace']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/SendIt/src/MessageSerializer.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$payload['bcc']]]></code>
+      <code><![CDATA[$payload['cc']]]></code>
+      <code><![CDATA[$payload['data']]]></code>
+      <code><![CDATA[$payload['from']]]></code>
+      <code><![CDATA[$payload['options']]]></code>
+      <code><![CDATA[$payload['replyTo']]]></code>
+      <code><![CDATA[$payload['subject']]]></code>
+      <code><![CDATA[$payload['to']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Serializer/src/Config/SerializerConfig.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->config['default']]]></code>
+      <code><![CDATA[$this->config['serializers']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Session/src/Config/SessionConfig.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->config['cookie']]]></code>
+      <code><![CDATA[$this->config['handlers']]]></code>
+      <code><![CDATA[$this->config['lifetime']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Stempler/src/Compiler/SourceMap.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$data['lines']]]></code>
+      <code><![CDATA[$data['paths']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Stempler/src/Transform/Merge/ResolveImports.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$options['dir']]]></code>
+      <code><![CDATA[$options['name']]]></code>
+      <code><![CDATA[$options['ns']]]></code>
+      <code><![CDATA[$options['path']]]></code>
+      <code><![CDATA[$options['path']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Storage/src/Config/StorageConfig.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$config['buckets']]]></code>
+      <code><![CDATA[$server['adapter']]]></code>
+      <code><![CDATA[$server['adapter']]]></code>
+      <code><![CDATA[$server['bucket']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Telemetry/src/Config/TelemetryConfig.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->config['default']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Validation/src/Bootloader/ValidationBootloader.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->config->getConfig(ValidationConfig::CONFIG)['defaultValidator']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Validation/src/Config/ValidationConfig.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$this->config['defaultValidator']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+  <file src="src/Views/src/Processor/ContextProcessor.php">
+    <PossiblyUndefinedStringArrayOffset>
+      <code><![CDATA[$matches['name']]]></code>
+    </PossiblyUndefinedStringArrayOffset>
+  </file>
+</files>
