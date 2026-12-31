@@ -2,35 +2,44 @@
     "name": "spiral/translator",
     "type": "library",
     "description": "Translator, Static Analysis and Auto-Indexation",
-    "keywords": ["spiral", "translator", "translation", "i18n", "localization"],
+    "keywords": [
+        "spiral",
+        "spiral-framework",
+        "translator",
+        "translation",
+        "i18n",
+        "localization"
+    ],
+    "homepage": "https://spiral.dev",
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Anton Titov",
+            "homepage": "https://github.com/wolfy-j"
+        },
+        {
+            "name": "Pavel Butchnev",
+            "homepage": "https://github.com/butschster"
+        },
+        {
+            "name": "Aleksei Gagarin",
+            "homepage": "https://github.com/roxblnfk"
+        },
+        {
+            "name": "Maksim Smakouz",
+            "homepage": "https://github.com/msmakouz"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/spiral/framework/issues",
+        "source": "https://github.com/spiral/translator",
+        "docs": "https://spiral.dev/docs/advanced-i18n",
+        "chat": "https://discord.gg/spiralphp"
+    },
     "funding": [
         {
             "type": "github",
             "url": "https://github.com/sponsors/spiral"
-        }
-    ],
-    "homepage": "https://spiral.dev",
-    "support": {
-        "issues": "https://github.com/spiral/framework/issues",
-        "source": "https://github.com/spiral/translator"
-    },
-    "authors": [
-        {
-            "name": "Anton Titov (wolfy-j)",
-            "email": "wolfy-j@spiralscout.com"
-        },
-        {
-            "name": "Pavel Butchnev (butschster)",
-            "homepage": "https://github.com/butschster"
-        },
-        {
-            "name": "Aleksei Gagarin (roxblnfk)",
-            "homepage": "https://github.com/roxblnfk"
-        },
-        {
-            "name": "Maksim Smakouz (msmakouz)",
-            "email": "maksim.smakouz@spiralscout.com"
         }
     ],
     "require": {
