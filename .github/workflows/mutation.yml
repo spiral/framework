@@ -1,0 +1,64 @@
+---
+
+name: Mutation Tests
+
+on:  # yamllint disable-line rule:truthy
+  pull_request:
+  # Mutating the whole monorepo takes hours, so the full run is weekly or on demand, not on every push.
+  schedule:
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# The monorepo replaces every package with `self.version`; see main.yml.
+env:
+  COMPOSER_ROOT_VERSION: 3.x-dev
+
+jobs:
+  mutation:
+    name: Infection
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ github.event_name == 'pull_request' && 60 || 360 }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          # Infection diffs a pull request against its base commit, which a shallow clone does not have.
+          fetch-depth: 0
+          persist-credentials: false
+
+      # PCOV keeps the initial coverage run of the whole suite as fast as the regular test job.
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo, pdo_mysql, pdo_sqlite, sockets
+          coverage: pcov
+          ini-values: memory_limit=-1
+
+      - name: Install Composer dependencies
+        uses: ramsey/composer-install@v3
+        with:
+          dependency-versions: highest
+          composer-options: "--prefer-dist --no-audit"
+
+      # Infection needs a newer PHP than the package minimum, so it lives in
+      # vendor-bin/infection (bamarni/composer-bin-plugin), not in the root require-dev.
+      - name: Install Infection
+        run: composer bin infection install --no-interaction --no-progress
+
+      - name: Run Infection on the changed lines
+        if: github.event_name == 'pull_request'
+        run: composer infect:ci-diff
+
+      - name: Run Infection on the whole codebase
+        if: github.event_name != 'pull_request'
+        run: composer infect:ci
+        env:
+          STRYKER_DASHBOARD_API_KEY: ${{ secrets.STRYKER_DASHBOARD_API_KEY }}
