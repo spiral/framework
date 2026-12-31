@@ -57,16 +57,17 @@ final class MiddlewareTest extends AbstractCommandTestCase
 
     public function testShowInstructionAfterInstallation(): void
     {
-        $this->className = $class = '\\Spiral\\Tests\\Scaffolder\\App\\Middleware\\SampleMiddleware';
+        // A name no other test generates: see CommandTest::testShowInstructionAfterInstallation().
+        $this->className = $class = '\\Spiral\\Tests\\Scaffolder\\App\\Middleware\\InstructionMiddleware';
 
         $result = $this->console()->run('create:middleware', [
-            'name'      => 'sample-middleware',
+            'name'      => 'instruction-middleware',
         ]);
 
         $output = $result->getOutput()->fetch();
 
         self::assertStringEqualsStringIgnoringLineEndings(<<<OUTPUT
-            Declaration of 'SampleMiddleware' has been successfully written into 'Middleware/SampleMiddleware.php'.
+            Declaration of 'InstructionMiddleware' has been successfully written into 'Middleware/InstructionMiddleware.php'.
 
             Next steps:
             1. Don't forget to activate a middleware in the 'App\Application\Bootloader\RoutesBootloader'

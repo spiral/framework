@@ -148,19 +148,21 @@ final class CommandTest extends AbstractCommandTestCase
 
     public function testShowInstructionAfterInstallation(): void
     {
-        $this->className = $className = '\\Spiral\\Tests\\Scaffolder\\App\\Command\\ArgumentCommand';
+        // tearDown() loads the class to delete its file: a name no other test generates keeps
+        // a stale declaration from leaking into the tests that inspect the class.
+        $this->className = $className = '\\Spiral\\Tests\\Scaffolder\\App\\Command\\InstructionCommand';
 
         $result = $this->console()->run('create:command', [
-            'name' => 'Argument',
+            'name' => 'Instruction',
         ]);
 
         $output = $result->getOutput()->fetch();
 
         self::assertStringEqualsStringIgnoringLineEndings(<<<OUTPUT
-            Declaration of 'ArgumentCommand' has been successfully written into 'Command/ArgumentCommand.php'.
+            Declaration of 'InstructionCommand' has been successfully written into 'Command/InstructionCommand.php'.
 
             Next steps:
-            1. Use the following command to run your command: 'php app.php argument'
+            1. Use the following command to run your command: 'php app.php instruction'
             2. Read more about user Commands in the documentation: https://spiral.dev/docs/console-commands
 
             OUTPUT, $output);
