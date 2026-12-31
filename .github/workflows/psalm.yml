@@ -1,0 +1,49 @@
+---
+
+name: static analysis
+
+on:  # yamllint disable-line rule:truthy
+  pull_request:
+  push:
+    branches: ['3.x']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# The monorepo replaces every package with `self.version`; see main.yml.
+env:
+  COMPOSER_ROOT_VERSION: 3.x-dev
+
+jobs:
+  psalm:
+    name: Psalm
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - name: Install Composer dependencies
+        uses: ramsey/composer-install@v3
+        with:
+          dependency-versions: highest
+          composer-options: "--prefer-dist --no-audit"
+
+      # Psalm is isolated in vendor-bin/psalm via bamarni/composer-bin-plugin.
+      - name: Install Psalm
+        run: composer bin psalm install --no-interaction --no-progress
+
+      - name: Run Psalm
+        run: composer psalm:ci

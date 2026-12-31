@@ -2,23 +2,32 @@
     "name": "spiral/distribution",
     "type": "library",
     "description": "PHP distribution package",
-    "keywords": ["spiral", "distribution", "cdn", "uri", "storage"],
+    "keywords": [
+        "spiral",
+        "spiral-framework",
+        "distribution",
+        "cdn",
+        "uri",
+        "storage"
+    ],
+    "homepage": "https://spiral.dev",
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Kirill Nesmeyanov",
+            "homepage": "https://github.com/SerafimArts"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/spiral/framework/issues",
+        "source": "https://github.com/spiral/distribution",
+        "docs": "https://spiral.dev/docs",
+        "chat": "https://discord.gg/spiralphp"
+    },
     "funding": [
         {
             "type": "github",
             "url": "https://github.com/sponsors/spiral"
-        }
-    ],
-    "homepage": "https://spiral.dev",
-    "support": {
-        "issues": "https://github.com/spiral/framework/issues",
-        "source": "https://github.com/spiral/distribution"
-    },
-    "authors": [
-        {
-            "name": "Kirill Nesmeyanov (SerafimArts)",
-            "email": "kirill.nesmeyanov@spiralscout.com"
         }
     ],
     "require": {

@@ -104,17 +104,17 @@ final class FilterCommandTest extends AbstractCommandTestCase
 
     public function testShowInstructionAfterInstallation(): void
     {
-        $this->className = $class = '\\Spiral\\Tests\\Scaffolder\\App\\Filter\\SampleFilter';
+        $this->className = $class = '\\Spiral\\Tests\\Scaffolder\\App\\Filter\\InstructionFilter';
 
         $result = $this->console()->run('create:filter', [
-            'name' => 'sample',
-            '--comment' => 'Sample Filter',
+            'name' => 'instruction',
+            '--comment' => 'Instruction Filter',
         ]);
 
         $output = $result->getOutput()->fetch();
 
         self::assertStringEqualsStringIgnoringLineEndings(<<<OUTPUT
-            Declaration of 'SampleFilter' has been successfully written into 'Filter/SampleFilter.php'.
+            Declaration of 'InstructionFilter' has been successfully written into 'Filter/InstructionFilter.php'.
 
             Next steps:
             1. Read more about Filter Objects in the documentation: https://spiral.dev/docs/filters-filter
