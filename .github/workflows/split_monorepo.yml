@@ -8,6 +8,10 @@ on:
     branches:
       - '3.x'
 
+# The split pushes with ACCESS_TOKEN; GITHUB_TOKEN only reads.
+permissions:
+  contents: read
+
 jobs:
   # A tag goes to the split branch it was released from: the X.Y maintenance branch when it holds
   # the tag, otherwise the X.x mainline.
@@ -155,6 +159,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
 
       # no tag
       - if: "!startsWith(github.ref, 'refs/tags/')"
