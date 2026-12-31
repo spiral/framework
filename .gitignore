@@ -1,23 +1,12 @@
-.*/
-!.github
-*.iml
-
-# Composer
-composer.phar
-vendor/
-composer.lock
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Other
-runtime
-.phpunit.cache
-.phpunit.result.cache
-.php-cs-fixer.cache
-.php_cs.cache
-clover.xml
-.env
-builds
-build
+/.*/
+!/.github/
+!/.idea/
+/.idea/*
+!/.idea/icon.svg
+# Test applications of the packages create their own runtime directories.
+runtime/
+/vendor/
+/.env
+*.log
+/composer.lock
+/build/

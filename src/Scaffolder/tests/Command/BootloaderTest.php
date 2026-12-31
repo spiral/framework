@@ -94,17 +94,17 @@ final class BootloaderTest extends AbstractCommandTestCase
 
     public function testShowInstructionAfterInstallation(): void
     {
-        $this->className = $class = '\\Spiral\\Tests\\Scaffolder\\App\\Bootloader\\SampleBootloader';
+        $this->className = $class = '\\Spiral\\Tests\\Scaffolder\\App\\Bootloader\\InstructionBootloader';
 
         $result = $this->console()->run('create:bootloader', [
-            'name' => 'sample',
-            '--comment' => 'Sample Bootloader',
+            'name' => 'instruction',
+            '--comment' => 'Instruction Bootloader',
         ]);
 
         $output = $result->getOutput()->fetch();
 
         self::assertStringEqualsStringIgnoringLineEndings(<<<OUTPUT
-            Declaration of 'SampleBootloader' has been successfully written into 'Bootloader/SampleBootloader.php'.
+            Declaration of 'InstructionBootloader' has been successfully written into 'Bootloader/InstructionBootloader.php'.
 
             Next steps:
             1. Don't forget to add your bootloader to the bootloader's list in 'Spiral\Tests\Scaffolder\App\TestApp' class

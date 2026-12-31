@@ -103,7 +103,7 @@ final class Actor
             if (\array_key_exists($alias, $singletons)) {
                 $singleton = $singletons[$alias];
                 $injector = $injectors[$alias] ?? null;
-                return \is_object($singleton::class) ? $singleton::class : null;
+                return \is_object($singleton) ? $singleton::class : null;
             }
 
             if ($binding !== null) {
@@ -612,6 +612,10 @@ final class Actor
 
     /**
      * Check the class was configured as a singleton.
+     *
+     * @template TObject of object
+     *
+     * @param Ctx<TObject> $ctx
      */
     private function isSingleton(Ctx $ctx): bool
     {
@@ -627,6 +631,11 @@ final class Actor
         return $ctx->reflection->getAttributes(Attribute\Singleton::class) !== [];
     }
 
+    /**
+     * @template TObject of object
+     *
+     * @param Ctx<TObject> $ctx
+     */
     private function getFinalizer(Ctx $ctx, object $instance): ?callable
     {
         /**

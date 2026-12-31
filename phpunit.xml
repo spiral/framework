@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    executionOrder is explicit because Infection shuffles the tests otherwise: some render tests expect
+    warnings to throw, which holds only after an earlier test registered the framework's error handler.
+-->
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
          bootstrap="vendor/autoload.php"
          cacheDirectory="runtime/phpunit"
          backupGlobals="false"
          colors="true"
+         executionOrder="default"
          processIsolation="false"
          failOnRisky="false"
          stopOnFailure="false"

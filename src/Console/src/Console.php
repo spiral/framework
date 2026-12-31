@@ -126,6 +126,7 @@ final class Console
     private function addCommands(iterable $commands): void
     {
         $interceptors = $this->config->getInterceptors();
+        /** @psalm-suppress UndefinedMethod add() is the fallback for Symfony Console < 7.4 and is gone from 8.0 */
         $add = \method_exists($this->application, 'addCommand')
             ? $this->application->addCommand(...)
             : $this->application->add(...);

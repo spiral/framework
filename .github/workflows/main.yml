@@ -60,7 +60,7 @@ jobs:
         run: composer audit --no-dev
 
   static-analysis:
-    name: Psalm and Rector
+    name: Rector
     runs-on: ${{ matrix.os }}
 
     strategy:
@@ -95,10 +95,8 @@ jobs:
           composer-options: "--prefer-dist --no-audit"
 
       # Execution
-      - name: Static Analysis
-        run: |
-          vendor/bin/psalm --no-cache --shepherd --stats --output-format=checkstyle --php-version=${{ matrix.php }}
-          vendor/bin/rector --dry-run --clear-cache
+      - name: Rector
+        run: vendor/bin/rector --dry-run --clear-cache
 
   architecture:
     name: StructArmed

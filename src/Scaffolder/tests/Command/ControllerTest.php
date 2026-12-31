@@ -86,16 +86,16 @@ final class ControllerTest extends AbstractCommandTestCase
 
     public function testShowInstructionAfterInstallation(): void
     {
-        $this->className = $class = '\\Spiral\\Tests\\Scaffolder\\App\\Custom\\Controller\\SampleController';
+        $this->className = $class = '\\Spiral\\Tests\\Scaffolder\\App\\Custom\\Controller\\InstructionController';
         $result = $this->console()->run('create:controller', [
-            'name' => 'sample',
+            'name' => 'instruction',
             '--namespace' => 'Spiral\\Tests\\Scaffolder\\App\\Custom\\Controller',
         ]);
 
         $output = $result->getOutput()->fetch();
 
         self::assertStringEqualsStringIgnoringLineEndings(<<<OUTPUT
-            Declaration of 'SampleController' has been successfully written into 'Custom/Controller/SampleController.php'.
+            Declaration of 'InstructionController' has been successfully written into 'Custom/Controller/InstructionController.php'.
 
             Next steps:
             1. Read more about Controllers in the documentation: https://spiral.dev/docs/http-routing

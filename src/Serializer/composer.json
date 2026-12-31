@@ -2,19 +2,27 @@
     "name": "spiral/serializer",
     "type": "library",
     "description": "Common Serializer Interfaces",
-    "keywords": ["spiral", "serializer", "serialization"],
+    "keywords": [
+        "spiral",
+        "spiral-framework",
+        "serializer",
+        "serialization",
+        "json"
+    ],
+    "homepage": "https://spiral.dev",
     "license": "MIT",
+    "support": {
+        "issues": "https://github.com/spiral/framework/issues",
+        "source": "https://github.com/spiral/serializer",
+        "docs": "https://spiral.dev/docs/advanced-serializer",
+        "chat": "https://discord.gg/spiralphp"
+    },
     "funding": [
         {
             "type": "github",
             "url": "https://github.com/sponsors/spiral"
         }
     ],
-    "homepage": "https://spiral.dev",
-    "support": {
-        "issues": "https://github.com/spiral/framework/issues",
-        "source": "https://github.com/spiral/serializer"
-    },
     "require": {
         "php": ">=8.2",
         "spiral/core": "^3.19.0"

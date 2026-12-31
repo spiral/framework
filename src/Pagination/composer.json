@@ -2,35 +2,43 @@
     "name": "spiral/pagination",
     "type": "library",
     "description": "Common pagination interfaces",
-    "keywords": ["spiral", "pagination", "paginator"],
+    "keywords": [
+        "spiral",
+        "spiral-framework",
+        "pagination",
+        "paginator",
+        "pager"
+    ],
+    "homepage": "https://spiral.dev",
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Anton Titov",
+            "homepage": "https://github.com/wolfy-j"
+        },
+        {
+            "name": "Pavel Butchnev",
+            "homepage": "https://github.com/butschster"
+        },
+        {
+            "name": "Aleksei Gagarin",
+            "homepage": "https://github.com/roxblnfk"
+        },
+        {
+            "name": "Maksim Smakouz",
+            "homepage": "https://github.com/msmakouz"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/spiral/framework/issues",
+        "source": "https://github.com/spiral/pagination",
+        "docs": "https://spiral.dev/docs",
+        "chat": "https://discord.gg/spiralphp"
+    },
     "funding": [
         {
             "type": "github",
             "url": "https://github.com/sponsors/spiral"
-        }
-    ],
-    "homepage": "https://spiral.dev",
-    "support": {
-        "issues": "https://github.com/spiral/framework/issues",
-        "source": "https://github.com/spiral/pagination"
-    },
-    "authors": [
-        {
-            "name": "Anton Titov (wolfy-j)",
-            "email": "wolfy-j@spiralscout.com"
-        },
-        {
-            "name": "Pavel Butchnev (butschster)",
-            "homepage": "https://github.com/butschster"
-        },
-        {
-            "name": "Aleksei Gagarin (roxblnfk)",
-            "homepage": "https://github.com/roxblnfk"
-        },
-        {
-            "name": "Maksim Smakouz (msmakouz)",
-            "email": "maksim.smakouz@spiralscout.com"
         }
     ],
     "require": {
