@@ -2,19 +2,16 @@
     "name": "spiral/storage",
     "type": "library",
     "description": "Storage Engine for file storage interaction",
-    "keywords": ["spiral", "storage", "filesystem", "flysystem", "s3"],
-    "license": "MIT",
-    "funding": [
-        {
-            "type": "github",
-            "url": "https://github.com/sponsors/spiral"
-        }
+    "keywords": [
+        "spiral",
+        "spiral-framework",
+        "storage",
+        "filesystem",
+        "flysystem",
+        "s3"
     ],
     "homepage": "https://spiral.dev",
-    "support": {
-        "issues": "https://github.com/spiral/framework/issues",
-        "source": "https://github.com/spiral/storage"
-    },
+    "license": "MIT",
     "authors": [
         {
             "name": "Evgeny Barinov",
@@ -23,6 +20,18 @@
         {
             "name": "Aleksandr Novikov",
             "email": "aleksandr.novikov@spiralscout.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/spiral/framework/issues",
+        "source": "https://github.com/spiral/storage",
+        "docs": "https://spiral.dev/docs/advanced-storage",
+        "chat": "https://discord.gg/spiralphp"
+    },
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/spiral"
         }
     ],
     "require": {
