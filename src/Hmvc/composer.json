@@ -2,37 +2,43 @@
     "name": "spiral/hmvc",
     "type": "library",
     "description": "HMVC Core and Controllers",
-    "keywords": ["spiral", "hmvc", "controller", "mvc"],
+    "keywords": [
+        "spiral",
+        "spiral-framework",
+        "hmvc",
+        "controller",
+        "mvc"
+    ],
+    "homepage": "https://spiral.dev",
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Anton Titov",
+            "homepage": "https://github.com/wolfy-j"
+        },
+        {
+            "name": "Pavel Butchnev",
+            "homepage": "https://github.com/butschster"
+        },
+        {
+            "name": "Aleksei Gagarin",
+            "homepage": "https://github.com/roxblnfk"
+        },
+        {
+            "name": "Maksim Smakouz",
+            "homepage": "https://github.com/msmakouz"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/spiral/framework/issues",
+        "source": "https://github.com/spiral/hmvc",
+        "docs": "https://spiral.dev/docs/framework-interceptors",
+        "chat": "https://discord.gg/spiralphp"
+    },
     "funding": [
         {
             "type": "github",
             "url": "https://github.com/sponsors/spiral"
-        }
-    ],
-    "homepage": "https://spiral.dev",
-    "support": {
-        "issues": "https://github.com/spiral/framework/issues",
-        "source": "https://github.com/spiral/hmvc",
-        "docs": "https://spiral.dev/docs",
-        "chat": "https://discord.gg/V6EK4he"
-    },
-    "authors": [
-        {
-            "name": "Anton Titov (wolfy-j)",
-            "email": "wolfy-j@spiralscout.com"
-        },
-        {
-            "name": "Pavel Butchnev (butschster)",
-            "homepage": "https://github.com/butschster"
-        },
-        {
-            "name": "Aleksei Gagarin (roxblnfk)",
-            "homepage": "https://github.com/roxblnfk"
-        },
-        {
-            "name": "Maksim Smakouz (msmakouz)",
-            "email": "maksim.smakouz@spiralscout.com"
         }
     ],
     "require": {
