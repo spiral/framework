@@ -51,7 +51,7 @@ final class Paginator implements PaginatorInterface, \Countable
         int $count = 0,
         private readonly ?string $parameter = null,
     ) {
-        $this->limit = \max($this->limit, 1);
+        $this->limit = \max(1, $this->limit);
         $this->setCount($count);
     }
 
