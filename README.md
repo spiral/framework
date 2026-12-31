@@ -1,34 +1,46 @@
 <p align="center">
-<a href="https://packagist.org/packages/spiral/framework"><img src="https://poser.pugx.org/spiral/framework/require/php"></a>
-<a href="https://packagist.org/packages/spiral/framework"><img src="https://poser.pugx.org/spiral/framework/version"></a>
-<a href="https://github.com/spiral/framework/actions"><img src="https://github.com/spiral/framework/workflows/build/badge.svg"></a>
-<a href="https://codecov.io/gh/spiral/framework"><img src="https://codecov.io/gh/spiral/framework/graph/badge.svg"></a>
-<a href="https://packagist.org/packages/spiral/framework"><img src="https://poser.pugx.org/spiral/framework/downloads"></a>
-<a href="https://shepherd.dev/github/spiral/framework"><img src="https://shepherd.dev/github/spiral/framework/coverage.svg"></a>
-<a href="https://shepherd.dev/github/spiral/framework"><img src="https://shepherd.dev/github/spiral/framework/level.svg"></a>
-<a href="https://discord.gg/spiralphp"><img src="https://img.shields.io/badge/discord-chat-magenta.svg"></a>
+    <a href="https://spiral.dev"><img alt="Spiral Framework" src="https://user-images.githubusercontent.com/773481/208930590-af74898e-327b-405a-830d-dafba7afa5d9.png"></a>
 </p>
+
+<p align="center">High-performance long-living full-stack PHP framework</p>
+
+<div align="center">
+
+[![Documentation](https://img.shields.io/badge/Documentation-blue?style=for-the-badge&logo=gitbook&logoColor=white)](https://spiral.dev/docs)
+[![Sponsor](https://img.shields.io/static/v1?style=for-the-badge&label=&message=Sponsor&logo=githubsponsors&logoColor=white&color=%23EA4AAA)](https://github.com/sponsors/spiral)
+
+[![Psalm Level](https://shepherd.dev/github/spiral/framework/level.svg)](https://shepherd.dev/github/spiral/framework)
+[![Type Coverage](https://shepherd.dev/github/spiral/framework/coverage.svg)](https://shepherd.dev/github/spiral/framework)
+[![Codecov](https://codecov.io/gh/spiral/framework/branch/3.x/graph/badge.svg)](https://app.codecov.io/gh/spiral/framework/tree/3.x)
+[![Discord](https://img.shields.io/badge/discord-chat-magenta.svg)](https://discord.gg/spiralphp)
+
+</div>
 
 <br />
 
-![Github cover spiral application](https://user-images.githubusercontent.com/773481/208930590-af74898e-327b-405a-830d-dafba7afa5d9.png)
-
-<br />
-
-<p align="center">
-<a href="https://spiral.dev/docs">Documentation</a>
-&middot;
-<a href="https://discord.gg/spiralphp">Discord</a>
-&middot;
-<a href="https://twitter.com/spiralphp">Twitter</a>
-</p>
-
-Spiral Framework is a High-Performance Long-Living Full-Stack framework and group of over sixty 
-PSR-compatible components. The Framework execution model based on a hybrid runtime where some services 
-(GRPC, Queue, WebSockets, etc.) handled by [RoadRunner](https://github.com/spiral/roadrunner) application server and 
+Spiral Framework is a High-Performance Long-Living Full-Stack framework and group of over sixty
+PSR-compatible components. The Framework execution model based on a hybrid runtime where some services
+(GRPC, Queue, WebSockets, etc.) handled by [RoadRunner](https://github.com/roadrunner-server/roadrunner) application server and
 the PHP code of your application stays in memory permanently (anti-memory leak tools included).
 
-- [Application installer](https://github.com/spiral/app)
+## Get Started
+
+### Installation
+
+```bash
+composer require spiral/framework
+```
+
+[![PHP](https://img.shields.io/packagist/php-v/spiral/framework.svg?style=flat-square&logo=php)](https://packagist.org/packages/spiral/framework)
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/spiral/framework.svg?style=flat-square&logo=packagist)](https://packagist.org/packages/spiral/framework)
+[![License](https://img.shields.io/packagist/l/spiral/framework.svg?style=flat-square)](LICENSE)
+[![Total Downloads](https://img.shields.io/packagist/dt/spiral/framework.svg?style=flat-square)](https://packagist.org/packages/spiral/framework/stats)
+
+A new project starts from the [application skeleton](https://github.com/spiral/app):
+
+```bash
+composer create-project spiral/app my-app
+```
 
 ## Features
 
@@ -65,7 +77,3 @@ the PHP code of your application stays in memory permanently (anti-memory leak t
 
 > **Note**:
 > You can find more community packages in [spiral-packages](https://github.com/spiral-packages/) organization.
-
-## License:
-
-MIT License (MIT). Please see [`LICENSE`](./LICENSE) for more information. Maintained by [Spiral Scout](https://spiralscout.com).
