@@ -159,7 +159,6 @@
         "psr/http-client": "^1.0",
         "ramsey/collection": "^1.3",
         "rector/rector": "~2.9.4",
-        "spiral/code-style": "^2.2.2",
         "spiral/nyholm-bridge": "^1.3",
         "spiral/testing": "^2.12",
         "spiral/validator": "^1.5.4",
@@ -284,8 +283,8 @@
     },
     "scripts": {
         "bench": "tally run --config=vendor-bin/tally/tally.php",
-        "cs:diff": "php-cs-fixer fix --dry-run -v --diff",
-        "cs:fix": "php-cs-fixer fix -v",
+        "cs:diff": "php-cs-fixer fix --dry-run -v --diff --config=vendor-bin/code-style/.php-cs-fixer.dist.php",
+        "cs:fix": "php-cs-fixer fix -v --config=vendor-bin/code-style/.php-cs-fixer.dist.php",
         "psalm": "psalm",
         "psalm:baseline": "psalm --set-baseline=psalm-baseline.xml",
         "test": "phpunit --color=always"

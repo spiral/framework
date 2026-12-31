@@ -1,9 +1,12 @@
 on:
   push:
     branches:
-      - 3.x
+      - '**'
 
 name: Fix Code Style
+
+permissions:
+  contents: write
 
 jobs:
   cs-fix:
@@ -11,3 +14,5 @@ jobs:
     with:
       php: '["8.2"]'
       composer-root-version: 3.x-dev
+      bin-tool: code-style
+      command: composer cs:fix

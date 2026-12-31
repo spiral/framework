@@ -3,7 +3,6 @@
 /vendor-bin            export-ignore
 codecov.yml            export-ignore
 infection.json         export-ignore
-phpcs.xml              export-ignore
 phpunit.xml            export-ignore
 psalm.xml              export-ignore
 rector.php             export-ignore
