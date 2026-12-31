@@ -1,40 +1,48 @@
 {
     "name": "spiral/scaffolder",
     "type": "library",
+    "description": "Spiral, Code Scaffolding module",
+    "keywords": [
+        "spiral",
+        "spiral-framework",
+        "scaffolding",
+        "code-generation",
+        "console"
+    ],
+    "homepage": "https://spiral.dev",
     "license": "MIT",
+    "authors": [
+        {
+            "name": "Anton Titov",
+            "homepage": "https://github.com/wolfy-j"
+        },
+        {
+            "name": "Pavel Butchnev",
+            "homepage": "https://github.com/butschster"
+        },
+        {
+            "name": "Aleksei Gagarin",
+            "homepage": "https://github.com/roxblnfk"
+        },
+        {
+            "name": "Maksim Smakouz",
+            "homepage": "https://github.com/msmakouz"
+        },
+        {
+            "name": "Valentin Vintsukevich",
+            "homepage": "https://github.com/vvval"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/spiral/framework/issues",
+        "source": "https://github.com/spiral/scaffolder",
+        "docs": "https://spiral.dev/docs/basics-scaffolding",
+        "chat": "https://discord.gg/spiralphp"
+    },
     "funding": [
         {
             "type": "github",
             "url": "https://github.com/sponsors/spiral"
-        }
-    ],
-    "description": "Spiral, Code Scaffolding module",
-    "keywords": ["spiral", "scaffolding", "code-generation", "console"],
-    "homepage": "https://spiral.dev",
-    "support": {
-        "issues": "https://github.com/spiral/framework/issues",
-        "source": "https://github.com/spiral/scaffolder"
-    },
-    "authors": [
-        {
-            "name": "Anton Titov (wolfy-j)",
-            "email": "wolfy-j@spiralscout.com"
-        },
-        {
-            "name": "Pavel Butchnev (butschster)",
-            "homepage": "https://github.com/butschster"
-        },
-        {
-            "name": "Aleksei Gagarin (roxblnfk)",
-            "homepage": "https://github.com/roxblnfk"
-        },
-        {
-            "name": "Maksim Smakouz (msmakouz)",
-            "email": "maksim.smakouz@spiralscout.com"
-        },
-        {
-            "name": "Valentin Vintsukevich (vvval)",
-            "email": "valentin@spiralscout.com"
         }
     ],
     "require": {

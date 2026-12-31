@@ -4,6 +4,5 @@
 codecov.yml            export-ignore
 infection.json         export-ignore
 phpunit.xml            export-ignore
-psalm.xml              export-ignore
 rector.php             export-ignore
 structarmed.php        export-ignore

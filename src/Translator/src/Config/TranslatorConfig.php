@@ -20,7 +20,7 @@ final class TranslatorConfig extends InjectableConfig
      * @var array{
      *     locale: string,
      *     fallbackLocale?: string,
-     *     directory: non-empty-string,
+     *     directory: string,
      *     directories: array<array-key, non-empty-string>,
      *     localesDirectory?: non-empty-string,
      *     registerMessages?: bool,
