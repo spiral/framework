@@ -39,12 +39,15 @@ trait LazyTrait
      */
     private function createLazyCommand(string $class): LazyCommand
     {
+        /** @psalm-suppress InaccessibleClassConstant Psalm misses that defined() in supportsLazyLoading() is true only for a public NAME */
+        $name = $class::NAME;
+        /** @psalm-suppress InaccessibleClassConstant Psalm misses that defined() is true only for a public DESCRIPTION */
+        $description = \defined(\sprintf('%s::%s', $class, 'DESCRIPTION')) ? $class::DESCRIPTION : '';
+
         return new LazyCommand(
-            $class::NAME,
+            $name,
             [],
-            \defined(\sprintf('%s::%s', $class, 'DESCRIPTION'))
-                ? $class::DESCRIPTION
-                : '',
+            $description,
             false,
             function () use ($class): SymfonyCommand {
                 /** @var SpiralCommand $command */
