@@ -21,6 +21,17 @@ final class ParserTest extends TestCase
         $this->assertSame([], $result->options);
     }
 
+    public function testDashesInDescription(): void
+    {
+        $result = $this->parser->parse('foo:bar {path : Directory to scan, see --force} {--f|force : Overwrite}');
+
+        $this->assertSame('path', $result->arguments[0]->getName());
+        $this->assertSame('Directory to scan, see --force', $result->arguments[0]->getDescription());
+        $this->assertCount(1, $result->arguments);
+        $this->assertSame('force', $result->options[0]->getName());
+        $this->assertCount(1, $result->options);
+    }
+
     public function testParseArgument(): void
     {
         // Name with argument
