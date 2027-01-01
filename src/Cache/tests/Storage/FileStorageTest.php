@@ -245,13 +245,40 @@ final class FileStorageTest extends TestCase
 
     public function testHasCacheValueShouldReturnTrueIfItExists(): void
     {
-        $this->files->shouldReceive('exists')->once()->andReturnTrue();
+        $this->files->shouldReceive('read')
+            ->once()
+            ->with(self::DEFAULT_PATH)
+            ->andReturn((\time() + self::DEFAULT_TTL) . 's:3:"bar";');
+
         self::assertTrue($this->storage->has('foo'));
+    }
+
+    public function testHasCacheValueShouldReturnTrueForStoredNull(): void
+    {
+        $this->files->shouldReceive('read')
+            ->once()
+            ->with(self::DEFAULT_PATH)
+            ->andReturn((\time() + self::DEFAULT_TTL) . 'N;');
+
+        self::assertTrue($this->storage->has('foo'));
+    }
+
+    public function testHasCacheValueShouldReturnFalseIfItIsExpired(): void
+    {
+        $this->files->shouldReceive('read')->once()->with(self::DEFAULT_PATH)->andReturn(\time() . 's:3:"bar";');
+        $this->files->shouldReceive('exists')->once()->with(self::DEFAULT_PATH)->andReturnTrue();
+        $this->files->shouldReceive('delete')->once()->with(self::DEFAULT_PATH)->andReturnTrue();
+
+        self::assertFalse($this->storage->has('foo'));
     }
 
     public function testHasCacheValueShouldReturnFalseIfItNotExists(): void
     {
-        $this->files->shouldReceive('exists')->once()->andReturnFalse();
+        $this->files->shouldReceive('read')
+            ->once()
+            ->with(self::DEFAULT_PATH)
+            ->andThrow(new FileNotFoundException(self::DEFAULT_PATH));
+
         self::assertFalse($this->storage->has('foo'));
     }
 

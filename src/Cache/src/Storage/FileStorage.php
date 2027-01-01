@@ -35,8 +35,11 @@ final class FileStorage implements CacheInterface
 
     public function delete(string $key): bool
     {
-        if ($this->has($key)) {
-            return $this->files->delete($this->makePath($key));
+        $path = $this->makePath($key);
+
+        // Not has(): an expired item is still on disk and has to be removed.
+        if ($this->files->exists($path)) {
+            return $this->files->delete($path);
         }
 
         return false;
@@ -89,7 +92,7 @@ final class FileStorage implements CacheInterface
 
     public function has(string $key): bool
     {
-        return $this->files->exists($this->makePath($key));
+        return $this->getPayload($key)['timestamp'] !== null;
     }
 
     /**
