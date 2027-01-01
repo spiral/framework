@@ -26,8 +26,10 @@ final class CookieTransport implements HttpTransportInterface
 
     public function fetchToken(Request $request): ?string
     {
-        $cookies = $request->getCookieParams();
-        return $cookies[$this->cookie] ?? null;
+        $token = $request->getCookieParams()[$this->cookie] ?? null;
+
+        // A cookie sent as "name[]=value" arrives as an array: treat it as no token.
+        return \is_string($token) ? $token : null;
     }
 
     public function commitToken(

@@ -30,9 +30,11 @@ final class CsrfMiddleware implements MiddlewareInterface
     public function process(Request $request, RequestHandlerInterface $handler): Response
     {
         $cookie = null;
-        if (isset($request->getCookieParams()[$this->config->getCookie()])) {
-            $token = $request->getCookieParams()[$this->config->getCookie()];
-        } else {
+        $token = $request->getCookieParams()[$this->config->getCookie()] ?? null;
+
+        // The cookie is client input: PHP parses "csrf-token[]=x" into an array, and an empty
+        // value is no usable token either. Both get a fresh token like a missing cookie.
+        if (!\is_string($token) || $token === '') {
             //Making new token
             $token = $this->random($this->config->getTokenLength());
 

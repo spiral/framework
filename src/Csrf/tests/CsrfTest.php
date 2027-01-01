@@ -239,6 +239,67 @@ final class CsrfTest extends TestCase
         self::assertSame('all good', (string) $response->getBody());
     }
 
+    public function testArrayTokenCookieIsReplaced(): void
+    {
+        $core = $this->httpCore([CsrfMiddleware::class, CsrfFirewall::class]);
+        $core->setHandler(
+            static fn(): string => 'all good',
+        );
+
+        // "Cookie: csrf-token[]=x" as PHP parses it
+        $response = $this->post($core, '/', [], ['X-CSRF-Token' => 'x'], ['csrf-token' => ['x']]);
+
+        self::assertSame(412, $response->getStatusCode());
+        $this->assertFreshTokenCookie($response);
+    }
+
+    public function testKeyedArrayTokenCookieIsReplaced(): void
+    {
+        $core = $this->httpCore([CsrfMiddleware::class, StrictCsrfFirewall::class]);
+        $core->setHandler(
+            static fn(): string => 'all good',
+        );
+
+        // "Cookie: csrf-token[a]=x" as PHP parses it
+        $response = $this->get($core, '/', [], ['X-CSRF-Token' => 'x'], ['csrf-token' => ['a' => 'x']]);
+
+        self::assertSame(412, $response->getStatusCode());
+        $this->assertFreshTokenCookie($response);
+    }
+
+    public function testEmptyTokenCookieIsReplaced(): void
+    {
+        $core = $this->httpCore([CsrfMiddleware::class, CsrfFirewall::class]);
+        $core->setHandler(
+            static fn($r) => $r->getAttribute(CsrfMiddleware::ATTRIBUTE),
+        );
+
+        $response = $this->get($core, '/', [], [], ['csrf-token' => '']);
+
+        self::assertSame(200, $response->getStatusCode());
+        $cookies = $this->assertFreshTokenCookie($response);
+        self::assertSame($cookies['csrf-token'], (string) $response->getBody());
+
+        $response = $this->post($core, '/', [], [], ['csrf-token' => '']);
+        self::assertSame(412, $response->getStatusCode());
+    }
+
+    public function testZeroTokenCookieIsKept(): void
+    {
+        $core = $this->httpCore([CsrfMiddleware::class, CsrfFirewall::class]);
+        $core->setHandler(
+            static fn(): string => 'all good',
+        );
+
+        // "0" is a non-empty string: kept as the token, not treated as a missing attribute
+        $response = $this->get($core, '/', [], [], ['csrf-token' => '0']);
+        self::assertSame(200, $response->getStatusCode());
+        self::assertSame('', $this->fetchSetCookie($response, 'csrf-token'));
+
+        $response = $this->post($core, '/', [], [], ['csrf-token' => '0']);
+        self::assertSame(412, $response->getStatusCode());
+    }
+
     protected function setUp(): void
     {
         $options = new Options();
@@ -325,6 +386,15 @@ final class CsrfTest extends TestCase
         }
 
         return '';
+    }
+
+    private function assertFreshTokenCookie(ResponseInterface $response): array
+    {
+        $cookies = $this->fetchCookies($response);
+        self::assertArrayHasKey('csrf-token', $cookies);
+        self::assertSame(16, \strlen($cookies['csrf-token']));
+
+        return $cookies;
     }
 
     private function fetchCookies(ResponseInterface $response): array

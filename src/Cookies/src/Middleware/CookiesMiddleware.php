@@ -50,7 +50,8 @@ final class CookiesMiddleware implements MiddlewareInterface
         $cookies = $request->getCookieParams();
 
         foreach ($cookies as $name => $cookie) {
-            if (!$this->isProtected($name)) {
+            // PHP turns numeric-string array keys like "123" into integers.
+            if (!$this->isProtected((string) $name)) {
                 continue;
             }
 

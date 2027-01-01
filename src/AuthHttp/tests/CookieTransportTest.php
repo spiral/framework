@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Spiral\Tests\Auth;
 
 use Nyholm\Psr7\ServerRequest;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Spiral\Auth\HttpTransportInterface;
@@ -22,6 +23,13 @@ use Spiral\Tests\Auth\Stub\TestAuthHttpToken;
 
 final class CookieTransportTest extends BaseTestCase
 {
+    public static function arrayCookieProvider(): iterable
+    {
+        yield 'list' => [['good-token']];
+        yield 'keyed' => [['a' => 'good-token']];
+        yield 'empty' => [[]];
+    }
+
     public function testCookieToken(): void
     {
         $http = $this->getCore(new CookieTransport('auth-token'));
@@ -68,6 +76,46 @@ final class CookieTransportTest extends BaseTestCase
 
         self::assertSame(['text/html; charset=UTF-8'], $response->getHeader('Content-Type'));
         self::assertSame('no token', (string) $response->getBody());
+    }
+
+    /**
+     * A cookie sent as "auth-token[]=x" is parsed by PHP into an array.
+     */
+    #[DataProvider('arrayCookieProvider')]
+    public function testArrayCookieToken(array $value): void
+    {
+        $http = $this->getCore(new CookieTransport('auth-token'));
+
+        $http->setHandler(
+            static function (ServerRequestInterface $request, ResponseInterface $response): void {
+                echo $request->getAttribute('authContext')->getToken() === null ? 'no token' : 'token';
+            },
+        );
+
+        $response = $http->handle(
+            (new ServerRequest('GET', '', body: 'php://input'))->withCookieParams(['auth-token' => $value]),
+        );
+
+        self::assertSame('no token', (string) $response->getBody());
+    }
+
+    public function testEmptyStringCookieToken(): void
+    {
+        // Strings are passed to the token storage as before, including "".
+        $http = $this->getCore(new CookieTransport('auth-token'));
+
+        $http->setHandler(
+            static function (ServerRequestInterface $request, ResponseInterface $response): void {
+                echo $request->getAttribute('authContext')->getToken() === null ? 'no token' : 'token';
+            },
+        );
+
+        $response = $http->handle(
+            (new ServerRequest('GET', '', body: 'php://input'))->withCookieParams(['auth-token' => '']),
+        );
+
+        // The test storage accepts any id except "bad", so "" still reaches it.
+        self::assertSame('token', (string) $response->getBody());
     }
 
     public function testDeleteToken(): void
