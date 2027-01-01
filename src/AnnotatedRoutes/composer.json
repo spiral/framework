@@ -45,7 +45,7 @@
     "require": {
         "php": ">=8.2",
         "spiral/attributes": "^2.8|^3.0",
-        "spiral/router": "^3.19.0"
+        "spiral/router": "^3.19.1"
     },
     "autoload": {
         "psr-4": {

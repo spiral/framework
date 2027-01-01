@@ -46,7 +46,7 @@
     "require": {
         "php": ">=8.2",
         "psr/container": "^1.1|^2.0",
-        "spiral/security": "^3.19.0"
+        "spiral/security": "^3.19.1"
     },
     "require-dev": {
         "mockery/mockery": "^1.6.12",

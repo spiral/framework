@@ -49,7 +49,7 @@
     "require-dev": {
         "mockery/mockery": "^1.6.12",
         "phpunit/phpunit": "^10.5.41",
-        "spiral/boot": "^3.19.0",
+        "spiral/boot": "^3.19.1",
         "vimeo/psalm": "^7.0.2"
     },
     "autoload": {

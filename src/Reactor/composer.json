@@ -43,7 +43,7 @@
     ],
     "require": {
         "php": ">=8.2",
-        "spiral/files": "^3.19.0",
+        "spiral/files": "^3.19.1",
         "doctrine/inflector": "^1.4|^2.0",
         "nette/php-generator": "^4.1.7"
     },
