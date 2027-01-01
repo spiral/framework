@@ -66,14 +66,20 @@ composer create-project spiral/app my-app
 
 
 ## Bridges
-| App Type                 | Current Status                                                                                                                               |
-|--------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| spiral/roadrunner-bridge | [![Latest Stable Version](https://poser.pugx.org/spiral/roadrunner-bridge/version)](https://packagist.org/packages/spiral/roadrunner-bridge) |
-| spiral/cycle-bridge      | [![Latest Stable Version](https://poser.pugx.org/spiral/cycle-bridge/version)](https://packagist.org/packages/spiral/cycle-bridge)           |
-| spiral/temporal-bridge   | [![Latest Stable Version](https://poser.pugx.org/spiral/temporal-bridge/version)](https://packagist.org/packages/spiral/temporal-bridge)     |
-| spiral/data-grid-bridge  | [![Latest Stable Version](https://poser.pugx.org/spiral/data-grid-bridge/version)](https://packagist.org/packages/spiral/data-grid-bridge)   |
-| spiral/sapi-bridge       | [![Latest Stable Version](https://poser.pugx.org/spiral/sapi-bridge/version)](https://packagist.org/packages/spiral/sapi-bridge)             |
-| spiral/nyholm-bridge     | [![Latest Stable Version](https://poser.pugx.org/spiral/nyholm-bridge/version)](https://packagist.org/packages/spiral/nyholm-bridge)         |
+| Package                  | Latest Version                                                                                                                                                              |
+|--------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| spiral/roadrunner-bridge | [![Latest Stable Version](https://img.shields.io/packagist/v/spiral/roadrunner-bridge.svg?style=flat-square&logo=packagist)](https://packagist.org/packages/spiral/roadrunner-bridge) |
+| spiral/rapira-bridge     | [![Latest Stable Version](https://img.shields.io/packagist/v/spiral/rapira-bridge.svg?style=flat-square&logo=packagist)](https://packagist.org/packages/spiral/rapira-bridge)         |
+| spiral/cycle-bridge      | [![Latest Stable Version](https://img.shields.io/packagist/v/spiral/cycle-bridge.svg?style=flat-square&logo=packagist)](https://packagist.org/packages/spiral/cycle-bridge)           |
+| spiral/temporal-bridge   | [![Latest Stable Version](https://img.shields.io/packagist/v/spiral/temporal-bridge.svg?style=flat-square&logo=packagist)](https://packagist.org/packages/spiral/temporal-bridge)     |
+| spiral/data-grid-bridge  | [![Latest Stable Version](https://img.shields.io/packagist/v/spiral/data-grid-bridge.svg?style=flat-square&logo=packagist)](https://packagist.org/packages/spiral/data-grid-bridge)   |
+| spiral/sapi-bridge       | [![Latest Stable Version](https://img.shields.io/packagist/v/spiral/sapi-bridge.svg?style=flat-square&logo=packagist)](https://packagist.org/packages/spiral/sapi-bridge)             |
+| spiral/nyholm-bridge     | [![Latest Stable Version](https://img.shields.io/packagist/v/spiral/nyholm-bridge.svg?style=flat-square&logo=packagist)](https://packagist.org/packages/spiral/nyholm-bridge)         |
+| spiral/otel-bridge       | [![Latest Stable Version](https://img.shields.io/packagist/v/spiral/otel-bridge.svg?style=flat-square&logo=packagist)](https://packagist.org/packages/spiral/otel-bridge)             |
+| spiral/sentry-bridge     | [![Latest Stable Version](https://img.shields.io/packagist/v/spiral/sentry-bridge.svg?style=flat-square&logo=packagist)](https://packagist.org/packages/spiral/sentry-bridge)         |
+| spiral/twig-bridge       | [![Latest Stable Version](https://img.shields.io/packagist/v/spiral/twig-bridge.svg?style=flat-square&logo=packagist)](https://packagist.org/packages/spiral/twig-bridge)             |
+| spiral/marshaller-bridge | [![Latest Stable Version](https://img.shields.io/packagist/v/spiral/marshaller-bridge.svg?style=flat-square&logo=packagist)](https://packagist.org/packages/spiral/marshaller-bridge) |
+| spiral/filters-bridge    | [![Latest Stable Version](https://img.shields.io/packagist/v/spiral/filters-bridge.svg?style=flat-square&logo=packagist)](https://packagist.org/packages/spiral/filters-bridge)       |
 
 > **Note**:
 > You can find more community packages in [spiral-packages](https://github.com/spiral-packages/) organization.
