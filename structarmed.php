@@ -169,6 +169,16 @@ $architecture = Architecture::define()
         'src/Core/tests/bootstrap.php',
     ])
     ->ruleset($ruleset)
+    ->forbidCircularDependencies(except: [
+        'Boot' => ['Events', 'Exceptions', 'Framework', 'Logger'],
+        'Console' => 'Framework',
+        'Cookies' => 'Framework',
+        'Core' => 'Interceptors',
+        'Events' => 'Framework',
+        'Exceptions' => ['Http', 'Snapshots'],
+        'Framework' => ['Http', 'Router', 'Tokenizer'],
+        'Http' => 'Router',
+    ])
     ->layer('tests', __DIR__ . '/tests')
     ->layerPattern('component_tests', '/^Spiral\\\\Tests\\\\.*$/');
 
