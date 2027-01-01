@@ -8,7 +8,5 @@ open the **Security** tab of this repository and click **Report a vulnerability*
 
 The report is visible only to the maintainers until an advisory is published.
 
-If you cannot use GitHub, email `wolfy-j[at]spiralscout.com` instead.
-
 DO NOT PUBLISH SECURITY REPORTS PUBLICLY: not in GitHub issues or pull requests,
 and not in Discord or other chats.
