@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [3.19.1](https://github.com/spiral/framework/compare/3.19.0...3.19.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **core:** return the singleton class from Actor::resolveType() ([#1363](https://github.com/spiral/framework/issues/1363)) ([61f7165](https://github.com/spiral/framework/commit/61f716587d268c68549de4445573ce6d319d4097))
+
 ## [3.19.0](https://github.com/spiral/framework/compare/3.18.1...3.19.0) (2026-11-30)
 
 
