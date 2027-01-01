@@ -267,7 +267,7 @@ final class UriHandler
             }
 
             // String must be normalized here
-            if (\is_string($parameter) && !\preg_match('/^[a-z\-_0-9]+$/i', $parameter)) {
+            if (\is_string($parameter) && !\preg_match('/^[a-z\-_0-9]+$/iD', $parameter)) {
                 $result[$key] = ($this->pathSegmentEncoder)($parameter);
                 continue;
             }

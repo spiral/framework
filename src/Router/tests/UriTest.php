@@ -36,6 +36,7 @@ final class UriTest extends BaseTestCase
         yield 'Russian' => ['тест', '/test/%D1%82%D0%B5%D1%81%D1%82'];
         yield 'Japanese' => ['テスト', '/test/%E3%83%86%E3%82%B9%E3%83%88'];
         yield 'Chinese' => ['测试', '/test/%E6%B5%8B%E8%AF%95'];
+        yield 'Trailing newline' => ["test\n", '/test/test%0A'];
     }
 
     public function testCastRoute(): void
@@ -93,6 +94,20 @@ final class UriTest extends BaseTestCase
 
         $uri = $router->getRoute('group')->uri(['test', 'id', 100, 'Hello World']);
         self::assertSame('/test/id/100-hello-world', $uri->getPath());
+    }
+
+    public function testSlugTrailingNewline(): void
+    {
+        $router = $this->makeRouter();
+        $router->setRoute(
+            'group',
+            new Route('/<controller>[/<action>[/<id>[-<title>]]]', new Group([
+                'test' => TestController::class,
+            ])),
+        );
+
+        $uri = $router->getRoute('group')->uri(['test', 'id', 100, "hello\n"]);
+        self::assertSame('/test/id/100-hello', $uri->getPath());
     }
 
     public function testSlugDefault(): void
